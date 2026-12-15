@@ -1,13 +1,21 @@
-[11:28:45] [PROCESS] Computing chance-alignment probabilities...
-[11:28:45] [INFO] Empirical QSO density from step_22: 66.8 deg^-2
-[11:28:45] [TEST] Joint P under SDSS DR16 density (51.6 deg^-2): 9.352e-15 (log10 P = -14.0)
-[11:28:45] [TEST] Joint P under empirical field density (66.8 deg^-2): 6.459e-14 (log10 P = -13.2)
-[11:28:45] [SUCCESS] Saved table: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/data/processed/chance_alignment.csv
-[11:28:45] [TEST] Axis-conditioned joint P (f=1/9 wedge on 5 axis pairs): 8.739e-20 (log10 P = -19.1)
-[11:28:45] [TEST] Tight-subset joint P (8 pairs, theta < 300 arcsec): 7.701e-14 (log10 P = -13.1); wide-field systems contribute a factor of 0.84
-[11:28:45] [TEST] Leave-one-out repricing (dropping NGC3067-3C232, falsified by the step_29 Ly-alpha audit): 3.62e-13 empirical / 6.64e-14 SDSS density; tight subset 4.32e-13
-[11:28:45] [TEST] On-structure coincidence: 2 knots on a 75 arcsec filament corridor; P(>=2) ranges 3.0e-07 (quasar-class) to 1.0e-03 (deep-ELG extreme)
-[11:28:45] [SUCCESS] Saved JSON: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/step_23_chance_alignment.json
-[11:28:45] [TEST] Joint chance-alignment probability: 6.459e-14 (log10 P = -13.2)
-[11:28:45] [SUCCESS] Chance-alignment analysis complete.
-[11:28:45] [SUCCESS] step_23 completed in 0.0s
+[21:42:52] [PROCESS] Computing chance-alignment probabilities...
+[21:42:52] [INFO] Empirical QSO density from step_22: 66.8 deg^-2
+[21:42:53] [TEST] Joint P under SDSS DR16 density (51.6 deg^-2): 9.352e-15 (log10 P = -14.0)
+[21:42:53] [TEST] Joint P under empirical field density (66.8 deg^-2): 6.459e-14 (log10 P = -13.2)
+[21:42:53] [TEST] Joint P under uniform bright limit (Rmag<=19.1): 1.333e-24 (log10 P = -23.9)
+[21:42:53] [TEST] Joint P under per-companion matched null: 1.112e-31 (log10 P = -31.0)
+[21:42:53] [SUCCESS] Saved table: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/data/processed/chance_alignment.csv
+[21:42:53] [TEST] Axis-conditioned joint P (f=1/9 wedge on 5 axis pairs): 1.983e-44 (log10 P = -43.7)
+[21:42:53] [TEST] Tight-subset joint P (8 pairs, theta < 300 arcsec): 6.229e-23 (log10 P = -22.2); wide-field systems contribute a factor of 0.00
+[21:42:53] [TEST] Leave-one-out repricing (dropping NGC3067-3C232, falsified by the step_29 Ly-alpha audit): 2.62e-28 headline / 3.62e-13 full depth; tight subset 1.47e-19
+[21:42:53] [TEST] On-structure coincidence: 2 knots on a 75 arcsec filament corridor; P(>=2) ranges 3.0e-07 (quasar-class) to 1.0e-03 (deep-ELG extreme)
+[21:42:53] [SUCCESS] Saved JSON: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/step_23_chance_alignment.json
+[21:42:53] [TEST] Joint chance-alignment probability: 1.112e-31 (log10 P = -31.0)
+[21:42:53] [SUCCESS] Chance-alignment analysis complete.
+[21:42:53] [SUCCESS] step_23 completed in 1.2s
+[21:42:53] [INFO] 
+[21:42:53] [INFO] ================================================================================
+[21:42:53] [INFO]    Pipeline complete: 1 succeeded, 0 failed, 1.2s total
+[21:42:53] [INFO] ================================================================================
+[21:42:53] [INFO] 
+[21:42:53] [SUCCESS] Saved run manifest: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/pipeline_run_manifest.json

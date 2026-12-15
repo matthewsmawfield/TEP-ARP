@@ -128,11 +128,13 @@ class Step22QuasarGalaxyAssociation:
 
     def _query_qsos(self, coord, radius_arcmin, exclude_name=None):
         """Return the confirmed quasar-class Milliquas rows in a cone
-        as a list of dicts (name, type, coord, offset_arcmin), or
-        None on query failure.  The row whose catalogue Name matches
-        exclude_name (whitespace-insensitive) is skipped, so the
-        host galaxy's own Milliquas entry (e.g. NGC 7603, type 'ARX')
-        is never counted toward its own field."""
+        as a list of dicts (name, type, coord, z, Rmag, Bmag,
+        offset_arcmin), or None on query failure.  The row whose
+        catalogue Name matches exclude_name (whitespace-insensitive)
+        is skipped, so the host galaxy's own Milliquas entry (e.g.
+        NGC 7603, type 'ARX') is never counted toward its own field.
+        Rmag and Bmag are propagated so the chance-alignment null
+        (step_23) can be magnitude-matched (issues.md #141)."""
         from astroquery.vizier import Vizier
 
         viz = Vizier(row_limit=-1, timeout=QUERY_TIMEOUT)
@@ -177,11 +179,23 @@ class Step22QuasarGalaxyAssociation:
                     )
                 except Exception:
                     z_f = np.nan
+                def _mag(col):
+                    try:
+                        v = r[col]
+                        return (
+                            float(v)
+                            if not np.ma.is_masked(v)
+                            else np.nan
+                        )
+                    except Exception:
+                        return np.nan
                 rows.append({
                     "name": str(r["Name"]),
                     "type": str(r["Type"]),
                     "coord": opos,
                     "z": z_f,
+                    "Rmag": _mag("Rmag"),
+                    "Bmag": _mag("Bmag"),
                     "offset_arcmin": float(
                         coord.separation(opos).to(u.arcmin).value
                     ),
@@ -282,6 +296,8 @@ class Step22QuasarGalaxyAssociation:
                     "name": q["name"],
                     "type": q["type"],
                     "z": q["z"],
+                    "Rmag": q.get("Rmag", np.nan),
+                    "Bmag": q.get("Bmag", np.nan),
                     "offset_arcmin": q["offset_arcmin"],
                 })
             print_status(
@@ -321,6 +337,8 @@ class Step22QuasarGalaxyAssociation:
                             "name": q["name"],
                             "type": q["type"],
                             "z": q["z"],
+                            "Rmag": q.get("Rmag", np.nan),
+                            "Bmag": q.get("Bmag", np.nan),
                             "offset_arcmin": q["offset_arcmin"],
                         })
                 time.sleep(0.25)

@@ -189,14 +189,28 @@
 
 <p>
     of finding at least one background quasar within projected
-    radius $\theta$ of an arbitrary bright galaxy, evaluated for
-    quasar companions under both the SDSS DR16 quasar-catalogue
-    surface density $\Sigma_Q = 51.6\ {\rm deg}^{-2}$ (Lyke et
-    al. 2020) and the more conservative empirical field density
-    measured by the association test in the same sight-lines,
-    and using the conservative bright-galaxy density
-    $\sim 10\ {\rm deg}^{-2}$ for resolved companions; the
-    headline value is the larger of the two evaluations. The
+    radius $\theta$ of an arbitrary bright galaxy. The reference
+    population is brightness-matched to the observed companions:
+    for each quasar-class pair the density $\Sigma_Q(m)$ is the
+    surface density of confirmed quasar-class objects at least as
+    bright as the companion's own R magnitude&mdash;the faintest
+    valid member for multi-object companions, a conservative
+    pool&mdash;evaluated from a cached full-catalogue Milliquas
+    snapshot on both the all-sky catalogue and
+    the control fields above, keeping the larger value per pair.
+    Companion magnitudes are cone-matched against the same
+    snapshot and archived with provenance. A uniform bright limit
+    ($R \le 19.1$, floored at the published SDSS selected density
+    $8.28\ {\rm deg}^{-2}$) and the legacy full-depth
+    evaluations&mdash;the SDSS DR16 quasar-catalogue density
+    $\Sigma_Q = 51.6\ {\rm deg}^{-2}$ (Lyke et al. 2020) and the
+    empirical field density $66.8\ {\rm deg}^{-2}$ measured by the
+    association test&mdash;are reported as sensitivity levels; the
+    full-depth level counts objects much fainter than any observed
+    companion and is retained as a deliberately ultra-conservative
+    bound, not as the main chance probability. Resolved galactic
+    companions are priced against the conservative bright-galaxy
+    density $\sim 10\ {\rm deg}^{-2}$. The
     fifth test lifts the association question to population
     level: a predefined parent sample&mdash;2MRS galaxies
     (Huchra et al. 2012) with $500 &lt; cz &lt; 10,000$ km/s and

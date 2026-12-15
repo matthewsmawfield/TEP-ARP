@@ -10,8 +10,12 @@
       "n_positive": 7044,
       "frac_positive": 0.49809079338141704,
       "median_dv_kms": -1.0,
-      "binomial_p_two_sided": 0.6558319302108615,
-      "wilcoxon_p_positive": 0.27136894002245565
+      "binomial_p_two_sided_independent_naive": 0.6558319302108586,
+      "wilcoxon_p_positive": 0.27136894002245565,
+      "n_groups": 2822,
+      "frac_positive_cluster_se": 0.008558125561961585,
+      "cluster_z_vs_half": -0.22308700716764843,
+      "cluster_p_two_sided": 0.8234677903368588
     },
     {
       "cut": "bound_members_|dV|<300",
@@ -19,8 +23,12 @@
       "n_positive": 3770,
       "frac_positive": 0.48910223144784637,
       "median_dv_kms": -5.0,
-      "binomial_p_two_sided": 0.05714401960628613,
-      "wilcoxon_p_positive": 0.8888282210220616
+      "binomial_p_two_sided_independent_naive": 0.05714401960628611,
+      "wilcoxon_p_positive": 0.8888282210220616,
+      "n_groups": 2546,
+      "frac_positive_cluster_se": 0.006777540618552485,
+      "cluster_z_vs_half": -1.6079237536876798,
+      "cluster_p_two_sided": 0.10785187875114145
     },
     {
       "cut": "|dV| > 50 km/s",
@@ -28,8 +36,12 @@
       "n_positive": 6309,
       "frac_positive": 0.5009926149448106,
       "median_dv_kms": 51.0,
-      "binomial_p_two_sided": 0.8306507290055144,
-      "wilcoxon_p_positive": 0.23639293731678473
+      "binomial_p_two_sided_independent_naive": 0.830650729005517,
+      "wilcoxon_p_positive": 0.23639293731678473,
+      "n_groups": 2777,
+      "frac_positive_cluster_se": 0.009387884932868183,
+      "cluster_z_vs_half": 0.10573360793285289,
+      "cluster_p_two_sided": 0.9157937145277709
     },
     {
       "cut": "|dV| > 150 km/s",
@@ -37,8 +49,12 @@
       "n_positive": 4860,
       "frac_positive": 0.5018587360594795,
       "median_dv_kms": 152.0,
-      "binomial_p_two_sided": 0.7220937536716279,
-      "wilcoxon_p_positive": 0.1787446632467467
+      "binomial_p_two_sided_independent_naive": 0.7220937536716249,
+      "wilcoxon_p_positive": 0.1787446632467467,
+      "n_groups": 2441,
+      "frac_positive_cluster_se": 0.011440525364597401,
+      "cluster_z_vs_half": 0.16246946711305285,
+      "cluster_p_two_sided": 0.8709361705179164
     }
   ],
   "resolved_statistics": [
@@ -48,8 +64,12 @@
       "n_positive": 91,
       "frac_positive": 0.5055555555555555,
       "median_dv_kms": 51.0,
-      "binomial_p_two_sided": 0.9406117367092572,
-      "wilcoxon_p_positive": 0.5392594241568969
+      "binomial_p_two_sided_independent_naive": 0.9406117367092576,
+      "wilcoxon_p_positive": 0.5392594241568969,
+      "n_groups": 73,
+      "frac_positive_cluster_se": 0.03747920217861821,
+      "cluster_z_vs_half": 0.1482303579750416,
+      "cluster_p_two_sided": 0.8821609742556213
     },
     {
       "cut": "Vsys 0-2000 | |dV| 150-300",
@@ -57,8 +77,12 @@
       "n_positive": 91,
       "frac_positive": 0.5416666666666666,
       "median_dv_kms": 161.5,
-      "binomial_p_two_sided": 0.3158749116129897,
-      "wilcoxon_p_positive": 0.028992080063585814
+      "binomial_p_two_sided_independent_naive": 0.3158749116129902,
+      "wilcoxon_p_positive": 0.028992080063585814,
+      "n_groups": 61,
+      "frac_positive_cluster_se": 0.05084748820928372,
+      "cluster_z_vs_half": 0.8194439515904965,
+      "cluster_p_two_sided": 0.41253316746072977
     },
     {
       "cut": "Vsys 0-2000 | |dV| 300-600",
@@ -66,8 +90,12 @@
       "n_positive": 129,
       "frac_positive": 0.7166666666666667,
       "median_dv_kms": 353.0,
-      "binomial_p_two_sided": 5.53269881370083e-09,
-      "wilcoxon_p_positive": 2.1466616980469634e-07
+      "binomial_p_two_sided_independent_naive": 5.53269881370083e-09,
+      "wilcoxon_p_positive": 2.1466616980469634e-07,
+      "n_groups": 32,
+      "frac_positive_cluster_se": 0.10143754117655421,
+      "cluster_z_vs_half": 2.1359613428479474,
+      "cluster_p_two_sided": 0.03268256486270814
     },
     {
       "cut": "Vsys 0-2000 | |dV| 600-100000",
@@ -75,8 +103,12 @@
       "n_positive": 56,
       "frac_positive": 0.6021505376344086,
       "median_dv_kms": 690.0,
-      "binomial_p_two_sided": 0.06138589870445953,
-      "wilcoxon_p_positive": 0.0059117175028997205
+      "binomial_p_two_sided_independent_naive": 0.06138589870445953,
+      "wilcoxon_p_positive": 0.0059117175028997205,
+      "n_groups": 3,
+      "frac_positive_cluster_se": 0.057867470716585226,
+      "cluster_z_vs_half": 1.7652497399567795,
+      "cluster_p_two_sided": 0.07752180239102383
     },
     {
       "cut": "Vsys 2000-4000 | |dV| 50-150",
@@ -84,8 +116,12 @@
       "n_positive": 164,
       "frac_positive": 0.5256410256410257,
       "median_dv_kms": 54.0,
-      "binomial_p_two_sided": 0.3958014452706357,
-      "wilcoxon_p_positive": 0.5582068104847788
+      "binomial_p_two_sided_independent_naive": 0.3958014452706359,
+      "wilcoxon_p_positive": 0.5582068104847788,
+      "n_groups": 163,
+      "frac_positive_cluster_se": 0.03123902280833291,
+      "cluster_z_vs_half": 0.8208011434399286,
+      "cluster_p_two_sided": 0.4117595471851193
     },
     {
       "cut": "Vsys 2000-4000 | |dV| 150-300",
@@ -93,8 +129,12 @@
       "n_positive": 155,
       "frac_positive": 0.5516014234875445,
       "median_dv_kms": 160.0,
-      "binomial_p_two_sided": 0.0946766675552122,
-      "wilcoxon_p_positive": 0.01745299208353218
+      "binomial_p_two_sided_independent_naive": 0.0946766675552122,
+      "wilcoxon_p_positive": 0.01745299208353218,
+      "n_groups": 123,
+      "frac_positive_cluster_se": 0.03793168827013691,
+      "cluster_z_vs_half": 1.3603777169119458,
+      "cluster_p_two_sided": 0.173710426233891
     },
     {
       "cut": "Vsys 2000-4000 | |dV| 300-600",
@@ -102,8 +142,12 @@
       "n_positive": 103,
       "frac_positive": 0.5597826086956522,
       "median_dv_kms": 319.5,
-      "binomial_p_two_sided": 0.12135284705944048,
-      "wilcoxon_p_positive": 0.02564525023273991
+      "binomial_p_two_sided_independent_naive": 0.12135284705944045,
+      "wilcoxon_p_positive": 0.02564525023273991,
+      "n_groups": 75,
+      "frac_positive_cluster_se": 0.05556666469577621,
+      "cluster_z_vs_half": 1.075871820325334,
+      "cluster_p_two_sided": 0.2819845863176914
     },
     {
       "cut": "Vsys 2000-4000 | |dV| 600-100000",
@@ -111,8 +155,12 @@
       "n_positive": 109,
       "frac_positive": 0.8320610687022901,
       "median_dv_kms": 920.0,
-      "binomial_p_two_sided": 4.778271938920025e-15,
-      "wilcoxon_p_positive": 6.09931510478483e-16
+      "binomial_p_two_sided_independent_naive": 4.778271938920025e-15,
+      "wilcoxon_p_positive": 6.09931510478483e-16,
+      "n_groups": 12,
+      "frac_positive_cluster_se": 0.06266536860044762,
+      "cluster_z_vs_half": 5.298956602641258,
+      "cluster_p_two_sided": 1.1646630940219795e-07
     },
     {
       "cut": "Vsys 4000-7000 | |dV| 50-150",
@@ -120,8 +168,12 @@
       "n_positive": 480,
       "frac_positive": 0.4928131416837782,
       "median_dv_kms": -50.0,
-      "binomial_p_two_sided": 0.6770314668112685,
-      "wilcoxon_p_positive": 0.474418205364254
+      "binomial_p_two_sided_independent_naive": 0.6770314668112681,
+      "wilcoxon_p_positive": 0.474418205364254,
+      "n_groups": 505,
+      "frac_positive_cluster_se": 0.016771561080318236,
+      "cluster_z_vs_half": -0.4285145718877482,
+      "cluster_p_two_sided": 0.6682765267695745
     },
     {
       "cut": "Vsys 4000-7000 | |dV| 150-300",
@@ -129,8 +181,12 @@
       "n_positive": 517,
       "frac_positive": 0.462432915921288,
       "median_dv_kms": -157.5,
-      "binomial_p_two_sided": 0.013018106453610146,
-      "wilcoxon_p_positive": 0.984609841191231
+      "binomial_p_two_sided_independent_naive": 0.013018106453610177,
+      "wilcoxon_p_positive": 0.984609841191231,
+      "n_groups": 512,
+      "frac_positive_cluster_se": 0.01757729770139455,
+      "cluster_z_vs_half": -2.1372502597900196,
+      "cluster_p_two_sided": 0.03257764212122361
     },
     {
       "cut": "Vsys 4000-7000 | |dV| 300-600",
@@ -138,8 +194,12 @@
       "n_positive": 490,
       "frac_positive": 0.48804780876494025,
       "median_dv_kms": -304.0,
-      "binomial_p_two_sided": 0.46793381347762536,
-      "wilcoxon_p_positive": 0.8158145028259767
+      "binomial_p_two_sided_independent_naive": 0.46793381347762614,
+      "wilcoxon_p_positive": 0.8158145028259767,
+      "n_groups": 355,
+      "frac_positive_cluster_se": 0.02119820732987463,
+      "cluster_z_vs_half": -0.5638302828662086,
+      "cluster_p_two_sided": 0.5728696403553075
     },
     {
       "cut": "Vsys 4000-7000 | |dV| 600-100000",
@@ -147,8 +207,12 @@
       "n_positive": 283,
       "frac_positive": 0.45425361155698235,
       "median_dv_kms": -627.0,
-      "binomial_p_two_sided": 0.024780570391312155,
-      "wilcoxon_p_positive": 0.9421777943059716
+      "binomial_p_two_sided_independent_naive": 0.024780570391312227,
+      "wilcoxon_p_positive": 0.9421777943059716,
+      "n_groups": 109,
+      "frac_positive_cluster_se": 0.053468759737125456,
+      "cluster_z_vs_half": -0.8555722756227341,
+      "cluster_p_two_sided": 0.3922344106187048
     },
     {
       "cut": "Vsys 7000-11000 | |dV| 50-150",
@@ -156,8 +220,12 @@
       "n_positive": 498,
       "frac_positive": 0.49949849548645936,
       "median_dv_kms": -50.0,
-      "binomial_p_two_sided": 1.0,
-      "wilcoxon_p_positive": 0.24846665327566048
+      "binomial_p_two_sided_independent_naive": 1.0,
+      "wilcoxon_p_positive": 0.24846665327566048,
+      "n_groups": 618,
+      "frac_positive_cluster_se": 0.01679113444348329,
+      "cluster_z_vs_half": -0.029867220420909463,
+      "cluster_p_two_sided": 0.9761729484949965
     },
     {
       "cut": "Vsys 7000-11000 | |dV| 150-300",
@@ -165,8 +233,12 @@
       "n_positive": 561,
       "frac_positive": 0.49427312775330395,
       "median_dv_kms": -151.0,
-      "binomial_p_two_sided": 0.7217144263202854,
-      "wilcoxon_p_positive": 0.5948724984985116
+      "binomial_p_two_sided_independent_naive": 0.721714426320285,
+      "wilcoxon_p_positive": 0.5948724984985116,
+      "n_groups": 638,
+      "frac_positive_cluster_se": 0.01662243087882338,
+      "cluster_z_vs_half": -0.3445267595602975,
+      "cluster_p_two_sided": 0.7304501751999098
     },
     {
       "cut": "Vsys 7000-11000 | |dV| 300-600",
@@ -174,8 +246,12 @@
       "n_positive": 586,
       "frac_positive": 0.5056082830025884,
       "median_dv_kms": 301.0,
-      "binomial_p_two_sided": 0.7244919090058113,
-      "wilcoxon_p_positive": 0.3643772338943046
+      "binomial_p_two_sided_independent_naive": 0.7244919090058113,
+      "wilcoxon_p_positive": 0.3643772338943046,
+      "n_groups": 549,
+      "frac_positive_cluster_se": 0.018347412389431033,
+      "cluster_z_vs_half": 0.305671605540357,
+      "cluster_p_two_sided": 0.759854694647943
     },
     {
       "cut": "Vsys 7000-11000 | |dV| 600-100000",
@@ -183,8 +259,12 @@
       "n_positive": 488,
       "frac_positive": 0.5641618497109827,
       "median_dv_kms": 650.0,
-      "binomial_p_two_sided": 0.00018052339425505604,
-      "wilcoxon_p_positive": 3.9602120197490315e-06
+      "binomial_p_two_sided_independent_naive": 0.00018052339425505604,
+      "wilcoxon_p_positive": 3.9602120197490315e-06,
+      "n_groups": 257,
+      "frac_positive_cluster_se": 0.040175577384153165,
+      "cluster_z_vs_half": 1.5970361570034506,
+      "cluster_p_two_sided": 0.11025764776899108
     }
   ],
   "per_group": {

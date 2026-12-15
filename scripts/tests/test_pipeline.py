@@ -67,6 +67,7 @@ EXPECTED_OUTPUTS = [
     "step_45_candidate_sweep.json",
     "step_47_redshift_correction_audit.json",
     "step_48_falsification_adjudication.json",
+    "step_49_emission_localization.json",
 ]
 
 SIGMA_SDSS = 51.6   # SDSS DR16Q published density (deg^-2)
@@ -136,13 +137,19 @@ def test_chance_alignment_arithmetic():
     for _, r in ca.iterrows():
         crow = cat.loc[cat["pair_id"] == r["pair_id"]].iloc[0]
         theta = r["separation_arcsec"] / 3600.0
-        # Mirror the density classification in step_23: any galaxy-type
-        # companion uses the bright-galaxy density.
+        # Primary null: after the Issue-#141 magnitude-matching fix,
+        # each row carries the surface density actually used for its
+        # own evaluation — the companion-magnitude-matched density
+        # for matched pairs, the bright-galaxy density for galaxy
+        # companions.  expected_count is the Poisson mean computed
+        # from that per-pair density.
+        lam_emp = r["surface_density_deg2"] * np.pi * theta**2
+        # Mirror the density classification in step_23 for the SDSS
+        # full-depth comparison null: any galaxy-type companion uses
+        # the bright-galaxy density.
         is_gal = "galax" in str(crow["companion_type"]).lower() or \
             crow["companion_type"] == "compact object"
-        s_emp = SIGMA_GAL if is_gal else sigma_emp
         s_sdss = SIGMA_GAL if is_gal else SIGMA_SDSS
-        lam_emp = s_emp * np.pi * theta**2
         lam_sdss = s_sdss * np.pi * theta**2
         assert np.isclose(r["expected_count"], lam_emp, rtol=1e-9)
         assert np.isclose(r["expected_count_sdss"], lam_sdss, rtol=1e-9)
@@ -163,8 +170,13 @@ def test_chance_alignment_arithmetic():
     assert np.isclose(
         s23["joint_log10_p_sdss_density"], joint_log10_sdss, rtol=1e-9
     )
-    # The headline (empirical) evaluation is the more conservative one
-    assert s23["joint_probability_all_pairs"] >= s23["joint_probability_sdss_density"]
+    # After the Issue-#141 magnitude-matching fix the headline
+    # evaluation is the companion-magnitude-matched null, which is
+    # *stricter* than the SDSS full-depth null (the faint matched
+    # quasar population is far rarer on the sky than the full
+    # catalogue), so its joint probability must be smaller — the
+    # full-depth SDSS value remains the conservative ceiling.
+    assert s23["joint_probability_all_pairs"] <= s23["joint_probability_sdss_density"]
     # Chance hypothesis rejected at >10 orders of magnitude under both
     assert s23["joint_log10_p"] < -10.0
     assert s23["joint_log10_p_sdss_density"] < -10.0
@@ -237,16 +249,22 @@ def test_profile_family_boundary_conditions():
 
 
 def test_falsification_summary_integrity():
-    """The falsification table covers all eighteen tests with verdicts."""
+    """The falsification table covers all eighteen tests with verdicts,
+    and co-distance status defers to the step_48 adjudication ledger
+    rather than counting ordering evidence as proven association."""
     s40 = json.loads(
         (RESULTS / "step_40_falsification_summary.json").read_text()
     )
     assert s40["n_tests"] == 18
     assert s40["n_chance_rejected"] == 1
-    assert s40["n_association_proven"] == 1
+    # Foreground absorption measures line-of-sight ordering only; the
+    # step_48 adjudication ledger records zero confirmed co-distant
+    # pairs (Issue #65).
+    assert s40["n_ordering_measured"] == 1
+    assert s40["n_co_distance_confirmed"] == 0
     verdicts = {t["test"]: t["verdict"] for t in s40["tests"]}
     assert verdicts["Chance-alignment probability"] == "chance_hypothesis_rejected"
-    assert verdicts["Foreground absorption ordering"] == "physical_association_proven"
+    assert verdicts["Foreground absorption ordering"] == "line_of_sight_ordering_measured"
     assert verdicts["Forward galaxy-quasar cross-correlation"] == "no_generic_excess"
     assert not s40["missing_steps"]
 

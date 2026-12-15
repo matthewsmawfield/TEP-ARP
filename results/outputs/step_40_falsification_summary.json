@@ -1,7 +1,8 @@
 {
   "n_tests": 18,
   "n_consistent_with_tep": 2,
-  "n_association_proven": 1,
+  "n_co_distance_confirmed": 0,
+  "n_ordering_measured": 1,
   "n_chance_rejected": 1,
   "n_tep_rejected": 1,
   "tests": [
@@ -16,10 +17,10 @@
     {
       "test": "Foreground absorption ordering",
       "observable": "z_abs = z_G in companion spectra",
-      "tep_prediction": "absorber and companion share a local volume",
+      "tep_prediction": "foreground absorber at z_G fixes the line-of-sight ordering between host and companion",
       "std_prediction": "coincidental halo intersection of a background source",
-      "result": "3 absorption systems across 2 pairs",
-      "verdict": "physical_association_proven"
+      "result": "3 absorption systems across 2 pairs; ordering evidence only \u2014 does not establish co-distance",
+      "verdict": "line_of_sight_ordering_measured"
     },
     {
       "test": "Luminous bridge surface brightness",
@@ -42,7 +43,7 @@
       "observable": "Poisson probability of joint chance superposition",
       "tep_prediction": "physically associated; P_chance not applicable",
       "std_prediction": "independent chance superpositions",
-      "result": "joint P_chance = 6.459e-14 (log10 P = -13.2, step_22 empirical field density (conservative)); under published SDSS density: 9.352e-15 (log10 P = -14.0); compact subsample alone (theta < 300 arcsec, 8 pairs): 7.701e-14 (log10 P = -13.1); wide-field systems contribute factor 0.84; axis-conditioned (host-morphology corridor, f=1/9 on 5 pairs): 8.739e-20 (log10 P = -19.1); after removing NGC3067-3C232 (falsified by the step_29 Ly-alpha audit), the 11-system residual is 3.621e-13 empirical / 6.637e-14 SDSS; seven-pair compact residual 4.317e-13; look-elsewhere: P_cat(N fields) = prod_i [1-exp(-N p_i)] stays <0.05 for N < 201 parent fields; axis-conditioned N_crit = 310; on-structure: 2 emission knots on the 75 arcsec NGC 7603 filament corridor, chance P <= 1.0e-03 even at Sigma=2000 deg^-2",
+      "result": "joint P_chance = 1.112e-31 (log10 P = -31.0, per-companion magnitude-matched Milliquas Rmag null (step_22b; conservative maximum of all-sky and control-field curves)); under published SDSS density: 9.352e-15 (log10 P = -14.0); compact subsample alone (theta < 300 arcsec, 8 pairs): 6.229e-23 (log10 P = -22.2); wide-field systems contribute factor 0.00; axis-conditioned (host-morphology corridor, f=1/9 on 5 pairs): 1.983e-44 (log10 P = -43.7); after removing NGC3067-3C232 (falsified by the step_29 Ly-alpha audit), the 11-system residual is 3.621e-13 empirical / 6.637e-14 SDSS; seven-pair compact residual 1.465e-19; look-elsewhere: P_cat(N fields) = prod_i [1-exp(-N p_i)] stays <0.05 for N < 26721 parent fields; axis-conditioned N_crit = 61445258; on-structure: 2 emission knots on the 75 arcsec NGC 7603 filament corridor, chance P <= 1.0e-03 even at Sigma=2000 deg^-2",
       "verdict": "chance_hypothesis_rejected"
     },
     {
@@ -50,7 +51,7 @@
       "observable": "SIS magnification mu at each catalogued separation and the mu^(alpha-1) density-bias correction to the joint chance probability",
       "tep_prediction": "n/a (null-model correction)",
       "std_prediction": "foreground lenses promote background quasars above flux limits, inflating the apparent overdensity",
-      "result": "max mu-1 = 38.40% (NGC7319-QSO) at sigma_v=300 km/s uniform bound; lensed joint P = 1.111e-13 vs 6.459e-14 (x1.72)",
+      "result": "max mu-1 = 38.40% (NGC7319-QSO) at sigma_v=300 km/s uniform bound; lensed joint P = 2.004e-31 vs 1.112e-31 (x1.80)",
       "verdict": "magnification_bias_bounded"
     },
     {
@@ -90,7 +91,7 @@
       "observable": "fraction of satellites redshifted relative to the rank-1 group central, SDSS DR10 groups (Tempel et al. 2017)",
       "tep_prediction": "satellites in deeper wells are systematically redshifted; f_+ > 0.5 with luminosity-scaled amplitude",
       "std_prediction": "symmetric f_+ = 0.5",
-      "result": "198583 satellites; bound f_+ = 0.5075 (p = 1.71e-09), Ngal>=10 f_+ = 0.513; volume-limited f_+ = 0.510/0.511/0.512/0.513 (z < 0.06-0.12); clean-spectrum subset f_+ = 0.5078 (n = 95844, p = 1.29e-06); largest amplitude in the brightest bin (median dV +6.2 km/s at M_r < -21.5)",
+      "result": "198583 satellites; bound f_+ = 0.5075 (cluster-robust p = 1.2e-07), Ngal>=10 f_+ = 0.513; volume-limited f_+ = 0.510/0.511/0.512/0.513 (z < 0.06-0.12); clean-spectrum subset f_+ = 0.5078 (n = 95844, cluster-robust p = 1.2e-05); largest amplitude in the brightest bin (median dV +6.2 km/s at M_r < -21.5)",
       "verdict": "see_measurement"
     },
     {

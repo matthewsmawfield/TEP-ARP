@@ -15,17 +15,32 @@ where Sigma_Q is the quasar surface density to the relevant
 magnitude limit.  The angular scale theta is the archive-measured
 nucleus-to-companion separation where step_20 resolved the
 companion (the largest member separation for multi-object
-companions), and the catalogued value otherwise.  The probability
-is evaluated under two
-assumptions and both are reported: the published SDSS DR16
-quasar-catalogue value (~750,414 quasars over 14,555 deg^2,
-Lyke et al. 2020), i.e. Sigma_Q ~ 51.6 deg^-2 for the bright
-subset, and the more conservative empirical field density
-measured by the step_22 association test from the same
-catalogue in the same sight-lines (which inherits the elevated
-spectroscopic completeness of these famous fields).  The
-headline joint probability is the larger of the two
-evaluations, so the reported rejection is the conservative one.
+companions), and the catalogued value otherwise.
+
+The reference population is evaluated at three prespecified levels
+(issues.md #141), all reported:
+    * "matched" (headline): per-companion magnitude-matched null —
+      the surface density of confirmed quasar-class objects with
+      Rmag <= the companion's own magnitude (faintest valid member
+      for multi-object companions, a conservative pool).  Densities
+      come from the step_22b Milliquas snapshot, evaluated on both
+      the all-sky catalogue and the step_22 control fields; the
+      larger value per pair is used (conservative across reference
+      populations).  Companions with no optical magnitude fall back
+      to the uniform bright limit.
+    * "uniform_bright": a single conservative bright limit
+      (Rmag <= 19.1, matching the published SDSS selected
+      bright-quasar density, Vanden Berk et al. 2005).
+    * "full_depth" (sensitivity only): the legacy unfiltered
+      density — the published SDSS DR16 quasar-catalogue value
+      (~750,414 quasars over 14,555 deg^2, Lyke et al. 2020),
+      i.e. Sigma_Q ~ 51.6 deg^-2, and the step_22 empirical field
+      density measured from the same catalogue in the same
+      sight-lines (which inherits the elevated spectroscopic
+      completeness of these famous fields).  The full-depth level
+      counts objects much fainter than the observed companions and
+      therefore overstates the mimic pool; it is retained as an
+      ultra-conservative bound, not as the main chance probability.
 
 For pairs whose 'background' companion is luminous and resolved
 (NGC 7603B) rather than a point quasar, the surface density of
@@ -52,6 +67,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from astropy import units as u
+from astropy.coordinates import SkyCoord
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -81,6 +97,69 @@ class Step23ChanceAlignment:
             log_file_path=self.logs / "step_23_chance_alignment.log",
         )
         set_step_logger(self.logger)
+
+    def _resolve_host_coords(self, name):
+        """Layered host-name -> J2000 coordinate resolver that never
+        crashes the step when network or astroquery is unavailable.
+
+        Order: (1) archived cache data/processed/host_coordinates.csv
+        (write-through); (2) astroquery Simbad when importable;
+        (3) Simbad TAP mirror over plain HTTP.  Returns a SkyCoord or
+        None."""
+        import csv
+        cache_path = self.data_processed / "host_coordinates.csv"
+        cache = {}
+        if cache_path.exists():
+            with open(cache_path) as f:
+                for row in csv.DictReader(f):
+                    cache[row["name"]] = (
+                        float(row["ra_deg"]), float(row["dec_deg"]))
+        if name in cache:
+            ra_deg, dec_deg = cache[name]
+            return SkyCoord(ra=ra_deg * u.deg, dec=dec_deg * u.deg)
+
+        coord = None
+        try:
+            from astroquery.simbad import Simbad
+            t = Simbad.query_object(name)
+            if t is not None and len(t) > 0:
+                coord = SkyCoord(float(t[0]["ra"]) * u.deg,
+                                 float(t[0]["dec"]) * u.deg)
+        except Exception as e:
+            self.logger.warning(
+                f"astroquery Simbad unavailable ({e}); "
+                f"trying Simbad TAP mirror over HTTP.")
+
+        if coord is None:
+            try:
+                import urllib.parse
+                import urllib.request
+                query = (
+                    "SELECT TOP 1 ra, dec FROM basic "
+                    f"WHERE main_id = '{name}'")
+                url = (
+                    "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
+                    "?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY="
+                    + urllib.parse.quote(query))
+                with urllib.request.urlopen(url, timeout=30) as resp:
+                    text = resp.read().decode()
+                rows = list(csv.DictReader(text.splitlines()))
+                if rows:
+                    coord = SkyCoord(
+                        ra=float(rows[0]["ra"]) * u.deg,
+                        dec=float(rows[0]["dec"]) * u.deg)
+            except Exception as e:
+                self.logger.warning(
+                    f"Simbad TAP mirror failed for {name}: {e}")
+
+        if coord is not None:
+            cache[name] = (coord.ra.deg, coord.dec.deg)
+            with open(cache_path, "w", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(["name", "ra_deg", "dec_deg"])
+                for n, (ra_deg, dec_deg) in sorted(cache.items()):
+                    writer.writerow([n, f"{ra_deg:.7f}", f"{dec_deg:.7f}"])
+        return coord
 
     def run(self):
         print_status("Computing chance-alignment probabilities...", "PROCESS")
@@ -244,20 +323,197 @@ class Step23ChanceAlignment:
             joint_p_emp = None
             use_emp = False
 
+        # ----------------------------------------------------------
+        # Magnitude-matched null densities (step_22b; issues.md #141).
+        # The full-depth level above counts quasars far fainter than
+        # any observed companion, overstating the mimic pool.  The
+        # corrected null prices each pair against confirmed
+        # quasar-class objects at least as bright as the companion
+        # itself (faintest valid member for multi-object companions:
+        # the conservative pool).  Both reference populations
+        # (all-sky Milliquas and the step_22 control fields) are
+        # evaluated and the larger density per pair is kept.
+        UNIFORM_BRIGHT_LIMIT = 19.1
+        bright = None
+        bright_path = self.results / "step_22b_bright_density.json"
+        if bright_path.exists():
+            try:
+                with open(bright_path) as f:
+                    bright = json.load(f)
+            except json.JSONDecodeError:
+                bright = None
+
+        joint_p_uniform = joint_log10_uniform = None
+        joint_p_matched = joint_log10_matched = None
+        if bright is not None:
+            sigma_grid = np.array(bright["magnitude_grid"], dtype=float)
+            sigma_allsky = np.array(bright["sigma_allsky_deg2"], dtype=float)
+            sigma_emp_curve = np.array(
+                bright["sigma_empirical_deg2"], dtype=float)
+
+            photo = None
+            if bright.get("companion_photometry_csv"):
+                photo_path = self.data_processed / "companion_photometry.csv"
+                if photo_path.exists():
+                    photo = pd.read_csv(photo_path)
+
+            def _companion_limit(pid):
+                """Matched magnitude limit for a pair's companions: the
+                faintest valid member Rmag (conservative mimic pool for
+                multi-object companions), or None when no optical
+                magnitude is available."""
+                if photo is None:
+                    return None
+                mags = photo.loc[photo["pair_id"] == pid, "Rmag"].dropna()
+                if len(mags) == 0:
+                    return None
+                return float(mags.max())
+
+            cat_by_pid = catalog.set_index("pair_id")
+
+            def _eval_level(level):
+                """Per-pair null densities and probabilities at one
+                prespecified level ('uniform_bright' or 'matched')."""
+                level_rows = {}
+                for pid, row in cat_by_pid.iterrows():
+                    sep_arcsec = meas_sep.get(
+                        pid, float(row["separation_arcsec"]))
+                    theta_deg = sep_arcsec / 3600.0
+                    is_gal = (
+                        "galax" in str(row["companion_type"]).lower()
+                        or row["companion_type"] == "compact object"
+                    )
+                    if is_gal:
+                        sig = SIGMA_GAL_DEG2
+                        mag, prov, mm = None, "galaxy_class_companion", False
+                        sa = se = None
+                    else:
+                        if level == "uniform_bright":
+                            mag = UNIFORM_BRIGHT_LIMIT
+                            prov = "uniform_bright_limit_19_1"
+                            mm = False
+                        else:
+                            mlim = _companion_limit(pid)
+                            mag = (mlim if mlim is not None
+                                   else UNIFORM_BRIGHT_LIMIT)
+                            prov = (
+                                "milliquas_companion_rmag_faintest_member"
+                                if mlim is not None else
+                                "fallback_uniform_bright_limit_no_optical_mag"
+                            )
+                            mm = mlim is not None
+                        sa = float(np.interp(
+                            mag, sigma_grid, sigma_allsky))
+                        se = float(np.interp(
+                            mag, sigma_grid, sigma_emp_curve))
+                        sig = max(sa, se)
+                        if level == "uniform_bright":
+                            # Conservative floor: the published SDSS
+                            # selected bright-quasar density (Vanden
+                            # Berk et al. 2005), which counts
+                            # photometric candidates including
+                            # unconfirmed objects, is adopted as the
+                            # minimum reference at this level.
+                            sig = max(sig, 8.28)
+                    lam = sig * np.pi * theta_deg**2
+                    f_geom = (F_AXIS
+                              if row["connection_type"] == "axis_alignment"
+                              else 1.0)
+                    if "z_comp_list" in row and \
+                            pd.notna(row.get("z_comp_list")):
+                        n_q = len(str(row["z_comp_list"]).split(";"))
+                        p = float(1.0 - poisson.cdf(n_q - 1, lam))
+                        p_geom = float(1.0 - poisson.cdf(n_q - 1, lam * f_geom))
+                    else:
+                        p = float(1.0 - np.exp(-lam))
+                        p_geom = float(1.0 - np.exp(-lam * f_geom))
+                    level_rows[pid] = {
+                        "sigma": sig, "lam": lam, "p": p, "p_geom": p_geom,
+                        "sigma_allsky": sa, "sigma_empirical": se,
+                        "mag": mag, "prov": prov, "mm": mm,
+                    }
+                return level_rows
+
+            uni = _eval_level("uniform_bright")
+            mat = _eval_level("matched")
+            for r in rows:
+                ulev = uni[r["pair_id"]]
+                mlev = mat[r["pair_id"]]
+                # Preserve the legacy full-depth headline explicitly.
+                r["p_chance_full_depth"] = r["p_chance"]
+                r["surface_density_full_depth_deg2"] = \
+                    r["surface_density_deg2"]
+                r["sigma_uniform_bright_deg2"] = ulev["sigma"]
+                r["expected_count_uniform_bright"] = ulev["lam"]
+                r["p_chance_uniform_bright"] = ulev["p"]
+                r["sigma_matched_deg2"] = mlev["sigma"]
+                r["sigma_matched_allsky_deg2"] = mlev["sigma_allsky"]
+                r["sigma_matched_empirical_deg2"] = mlev["sigma_empirical"]
+                r["expected_count_matched"] = mlev["lam"]
+                r["p_chance_matched"] = mlev["p"]
+                r["p_chance_matched_axis_conditioned"] = mlev["p_geom"]
+                r["companion_mag_limit"] = mlev["mag"]
+                r["mag_band"] = "Rmag" if mlev["mag"] is not None else None
+                r["mag_provenance"] = mlev["prov"]
+                r["magnitude_matched"] = bool(mlev["mm"])
+            joint_log10_uniform = float(sum(
+                np.log10(ulev["p"]) for ulev in uni.values() if ulev["p"] > 0))
+            joint_log10_matched = float(sum(
+                np.log10(mlev["p"]) for mlev in mat.values() if mlev["p"] > 0))
+            joint_p_uniform = float(10.0 ** joint_log10_uniform)
+            joint_p_matched = float(10.0 ** joint_log10_matched)
+            print_status(
+                f"Joint P under uniform bright limit "
+                f"(Rmag<={UNIFORM_BRIGHT_LIMIT}): {joint_p_uniform:.3e} "
+                f"(log10 P = {joint_log10_uniform:.1f})", "TEST")
+            print_status(
+                f"Joint P under per-companion matched null: "
+                f"{joint_p_matched:.3e} "
+                f"(log10 P = {joint_log10_matched:.1f})", "TEST")
+            # Promote the magnitude-matched level to the primary
+            # per-pair fields; downstream steps and the tight/loo/
+            # search-volume sections below consume `rows`.
+            for r in rows:
+                m = mat[r["pair_id"]]
+                r["p_chance"] = m["p"]
+                r["expected_count"] = m["lam"]
+                r["surface_density_deg2"] = m["sigma"]
+                r["p_chance_axis_conditioned"] = m["p_geom"]
+
         df = pd.DataFrame(rows)
         csv_path = self.data_processed / "chance_alignment.csv"
         df.to_csv(csv_path, index=False)
         print_status(f"Saved table: {csv_path}", "SUCCESS")
 
-        # Headline: the more conservative (larger) joint probability
+        # Headline: the magnitude-matched level when step_22b curves
+        # are available (the corrected null, issues.md #141);
+        # otherwise the legacy full-depth conservative choice.
+        # sigma_q_full keeps the full-depth conservative density for
+        # the NGC 7603 corridor statistic below, which is deliberately
+        # priced at full depth (the corridor bracket already spans the
+        # ELG extremes).
         if use_emp and joint_p_emp > joint_p_sdss:
-            joint_p, joint_log10 = joint_p_emp, joint_log10_emp
-            sigma_q = empirical_density
-            sigma_src = "step_22 empirical field density (conservative)"
+            joint_p_full, joint_log10_full = joint_p_emp, joint_log10_emp
+            sigma_q_full = empirical_density
+            sigma_src_full = \
+                "step_22 empirical field density (conservative)"
         else:
-            joint_p, joint_log10 = joint_p_sdss, joint_log10_sdss
-            sigma_q = SIGMA_QSO_DEG2
-            sigma_src = "SDSS DR16Q published density (Lyke et al. 2020)"
+            joint_p_full, joint_log10_full = joint_p_sdss, joint_log10_sdss
+            sigma_q_full = SIGMA_QSO_DEG2
+            sigma_src_full = \
+                "SDSS DR16Q published density (Lyke et al. 2020)"
+
+        if bright is not None:
+            joint_p, joint_log10 = joint_p_matched, joint_log10_matched
+            sigma_src = (
+                "per-companion magnitude-matched Milliquas Rmag null "
+                "(step_22b; conservative maximum of all-sky and "
+                "control-field curves)"
+            )
+        else:
+            joint_p, joint_log10 = joint_p_full, joint_log10_full
+            sigma_src = sigma_src_full
+        sigma_q = sigma_q_full
 
         # Axis-conditioned joint probability on the headline density:
         # companions of axis_alignment pairs are priced against the
@@ -317,9 +573,19 @@ class Step23ChanceAlignment:
             loo = {
                 "excluded_pair_id": r["pair_id"],
                 "n_remaining": len(others),
-                "joint_probability_empirical_density": float(10.0 ** sum(
+                "joint_probability_headline_matched": float(10.0 ** sum(
                     np.log10(x["p_chance"]) for x in others
                     if x["p_chance"] > 0)),
+                "joint_probability_full_depth": float(10.0 ** sum(
+                    np.log10(x.get("p_chance_full_depth", x["p_chance"]))
+                    for x in others
+                    if x.get("p_chance_full_depth", x["p_chance"]) > 0)),
+                # Back-compat alias: historical meaning is the full-depth
+                # empirical-density product.
+                "joint_probability_empirical_density": float(10.0 ** sum(
+                    np.log10(x.get("p_chance_full_depth", x["p_chance"]))
+                    for x in others
+                    if x.get("p_chance_full_depth", x["p_chance"]) > 0)),
                 "joint_probability_sdss_density": float(10.0 ** sum(
                     np.log10(x["p_chance_sdss"]) for x in others
                     if x["p_chance_sdss"] > 0)),
@@ -343,10 +609,10 @@ class Step23ChanceAlignment:
         print_status(
             f"Leave-one-out repricing (dropping NGC3067-3C232, "
             f"falsified by the step_29 Ly-alpha audit): "
-            f"{loo_ngc3067['joint_probability_empirical_density']:.2e} "
-            f"empirical / "
-            f"{loo_ngc3067['joint_probability_sdss_density']:.2e} "
-            f"SDSS density; tight subset "
+            f"{loo_ngc3067['joint_probability_headline_matched']:.2e} "
+            f"headline / "
+            f"{loo_ngc3067['joint_probability_full_depth']:.2e} "
+            f"full depth; tight subset "
             f"{loo_ngc3067.get('joint_probability_tight_remaining', 0):.2e}",
             "TEST")
 
@@ -443,108 +709,111 @@ class Step23ChanceAlignment:
                     if "galaxy_dec_deg" in host_row.columns else None,
                 ) if "galaxy_ra_deg" in host_row.columns else None
                 if host is None:
-                    from astroquery.simbad import Simbad
-                    t = Simbad.query_object(str(host_row["galaxy"].iloc[0]))
-                    host = SkyCoord(float(t[0]["ra"]) * u.deg,
-                                    float(t[0]["dec"]) * u.deg)
-                cb = comp7603.iloc[0]
-                # Filament polyline: host -> knots (transect order)
-                # -> companion.
-                path_pts = [host]
-                for _, k in knots7603.sort_values("x").iterrows():
+                    host = self._resolve_host_coords(
+                        str(host_row["galaxy"].iloc[0]))
+                if host is None:
+                    self.logger.warning(
+                        "Could not resolve NGC 7603 host coordinates; "
+                        "skipping on-structure coincidence block.")
+                else:
+                    cb = comp7603.iloc[0]
+                    # Filament polyline: host -> knots (transect order)
+                    # -> companion.
+                    path_pts = [host]
+                    for _, k in knots7603.sort_values("x").iterrows():
+                        path_pts.append(SkyCoord(
+                            k["ra_deg"] * u.deg, k["dec_deg"] * u.deg))
                     path_pts.append(SkyCoord(
-                        k["ra_deg"] * u.deg, k["dec_deg"] * u.deg))
-                path_pts.append(SkyCoord(
-                    cb["ra_deg"] * u.deg, cb["dec_deg"] * u.deg))
-                length = float(sum(
-                    a.separation(b).to(u.arcsec).value
-                    for a, b in zip(path_pts[:-1], path_pts[1:])))
-                n_knots = len(knots7603)
-                widths = [2.0, 3.0, 4.0]      # arcsec corridor
-                densities = {
-                    # Same quasar-class surface density used for the
-                    # angular statistic above (step_22 empirical
-                    # measurement, falling back to the SDSS DR16Q
-                    # published value); the corridor is not priced
-                    # under a friendlier density than the rest of
-                    # the sample.
-                    "quasar_class_empirical": float(sigma_q),
-                    "faint_elg_conservative": 500.0,
-                    "deep_elg_extreme": 2000.0,
-                }
-                scen = {}
-                for w in widths:
-                    a_deg2 = length * w / 3600.0 ** 2
-                    for dn, sv in densities.items():
-                        lam = sv * a_deg2
-                        from scipy.stats import poisson as _poi
-                        p_geq = float(
-                            1.0 - _poi.cdf(n_knots - 1, lam))
-                        scen[f"w{w:.0f}_{dn}"] = {
-                            "lambda": float(lam),
-                            "p_at_least_n_knots_on_filament": p_geq,
-                        }
-                on_structure = {
-                    "pair_id": "NGC7603-NGC7603B",
-                    "n_knots_on_filament": n_knots,
-                    "filament_path_length_arcsec": length,
-                    "corridor_widths_arcsec": widths,
-                    "surface_densities_deg2": densities,
-                    "scenarios": scen,
-                    "interpretation": (
-                        "Poisson probability that >= the measured "
-                        "number of emission knots land inside the "
-                        "detected filament corridor by chance; the "
-                        "conservative bracket (w=4 arcsec, Sigma=2000 "
-                        "deg^-2) still prices the configuration at "
-                        "~1e-3."
-                    ),
-                }
-                # Full-configuration probability: the knots are
-                # objects distinct from companion B, so the joint
-                # NGC 7603 configuration prices the companion's
-                # angular proximity AND the knots' corridor
-                # occupancy as separate coincidences.  The ensemble
-                # product inherits this through the 7603 angular
-                # term times the corridor occupancy.
-                p7603_ang = None
-                for rr in rows:
-                    if rr.get("pair_id") == "NGC7603-NGC7603B":
-                        p7603_ang = rr.get("p_chance")
-                if p7603_ang is not None and joint_p_emp is not None:
-                    comb = {}
+                        cb["ra_deg"] * u.deg, cb["dec_deg"] * u.deg))
+                    length = float(sum(
+                        a.separation(b).to(u.arcsec).value
+                        for a, b in zip(path_pts[:-1], path_pts[1:])))
+                    n_knots = len(knots7603)
+                    widths = [2.0, 3.0, 4.0]      # arcsec corridor
+                    densities = {
+                        # Same quasar-class surface density used for
+                        # the angular statistic above (step_22
+                        # empirical measurement, falling back to the
+                        # SDSS DR16Q published value); the corridor is
+                        # not priced under a friendlier density than
+                        # the rest of the sample.
+                        "quasar_class_empirical": float(sigma_q),
+                        "faint_elg_conservative": 500.0,
+                        "deep_elg_extreme": 2000.0,
+                    }
+                    scen = {}
                     for w in widths:
-                        for dn in densities:
-                            pc = scen[f"w{w:.0f}_{dn}"][
-                                "p_at_least_n_knots_on_filament"]
-                            comb[f"w{w:.0f}_{dn}"] = {
-                                "p_pair_angular": p7603_ang,
-                                "p_corridor_occupancy": pc,
-                                "p_ngc7603_configuration": p7603_ang * pc,
-                                "p_ensemble_configuration": (
-                                    joint_p_emp * pc
-                                ),
+                        a_deg2 = length * w / 3600.0 ** 2
+                        for dn, sv in densities.items():
+                            lam = sv * a_deg2
+                            from scipy.stats import poisson as _poi
+                            p_geq = float(
+                                1.0 - _poi.cdf(n_knots - 1, lam))
+                            scen[f"w{w:.0f}_{dn}"] = {
+                                "lambda": float(lam),
+                                "p_at_least_n_knots_on_filament": p_geq,
                             }
-                    on_structure["combined_configuration"] = comb
-                    on_structure["interpretation"] += (
-                        " The corridor was traced through the knot "
-                        "positions, so these values price the "
-                        "conditional configuration: given the "
-                        "detected continuous filament (independently "
-                        "supported by the g-band and DSS2 detections "
-                        "and the PSF-excluded corridor excess), the "
-                        "probability that unrelated background "
-                        "emitters also furnish the corridor's two "
-                        "brightest emission objects."
+                    on_structure = {
+                        "pair_id": "NGC7603-NGC7603B",
+                        "n_knots_on_filament": n_knots,
+                        "filament_path_length_arcsec": length,
+                        "corridor_widths_arcsec": widths,
+                        "surface_densities_deg2": densities,
+                        "scenarios": scen,
+                        "interpretation": (
+                            "Poisson probability that >= the measured "
+                            "number of emission knots land inside the "
+                            "detected filament corridor by chance; the "
+                            "conservative bracket (w=4 arcsec, Sigma=2000 "
+                            "deg^-2) still prices the configuration at "
+                            "~1e-3."
+                        ),
+                    }
+                    # Full-configuration probability: the knots are
+                    # objects distinct from companion B, so the joint
+                    # NGC 7603 configuration prices the companion's
+                    # angular proximity AND the knots' corridor
+                    # occupancy as separate coincidences.  The ensemble
+                    # product inherits this through the 7603 angular
+                    # term times the corridor occupancy.
+                    p7603_ang = None
+                    for rr in rows:
+                        if rr.get("pair_id") == "NGC7603-NGC7603B":
+                            p7603_ang = rr.get("p_chance")
+                    if p7603_ang is not None and joint_p_emp is not None:
+                        comb = {}
+                        for w in widths:
+                            for dn in densities:
+                                pc = scen[f"w{w:.0f}_{dn}"][
+                                    "p_at_least_n_knots_on_filament"]
+                                comb[f"w{w:.0f}_{dn}"] = {
+                                    "p_pair_angular": p7603_ang,
+                                    "p_corridor_occupancy": pc,
+                                    "p_ngc7603_configuration": p7603_ang * pc,
+                                    "p_ensemble_configuration": (
+                                        joint_p_emp * pc
+                                    ),
+                                }
+                        on_structure["combined_configuration"] = comb
+                        on_structure["interpretation"] += (
+                            " The corridor was traced through the knot "
+                            "positions, so these values price the "
+                            "conditional configuration: given the "
+                            "detected continuous filament (independently "
+                            "supported by the g-band and DSS2 detections "
+                            "and the PSF-excluded corridor excess), the "
+                            "probability that unrelated background "
+                            "emitters also furnish the corridor's two "
+                            "brightest emission objects."
+                        )
+                    print_status(
+                        f"On-structure coincidence: {n_knots} knots on a "
+                        f"{length:.0f} arcsec filament corridor; "
+                        f"P(>=2) ranges {scen['w2_quasar_class_empirical']['p_at_least_n_knots_on_filament']:.1e} "
+                        f"(quasar-class) to "
+                        f"{scen['w4_deep_elg_extreme']['p_at_least_n_knots_on_filament']:.1e} "
+                        "(deep-ELG extreme)", "TEST",
                     )
-                print_status(
-                    f"On-structure coincidence: {n_knots} knots on a "
-                    f"{length:.0f} arcsec filament corridor; "
-                    f"P(>=2) ranges {scen['w2_quasar_class_empirical']['p_at_least_n_knots_on_filament']:.1e} "
-                    f"(quasar-class) to "
-                    f"{scen['w4_deep_elg_extreme']['p_at_least_n_knots_on_filament']:.1e} "
-                    "(deep-ELG extreme)", "TEST",
-                )
 
         summary = {
             "sigma_qso_deg2": sigma_q,
@@ -555,6 +824,42 @@ class Step23ChanceAlignment:
             "n_pairs": len(df),
             "joint_probability_all_pairs": float(joint_p),
             "joint_log10_p": float(joint_log10),
+            "joint_probability_full_depth": float(joint_p_full),
+            "joint_log10_p_full_depth": float(joint_log10_full),
+            "joint_probability_uniform_bright": (
+                float(joint_p_uniform)
+                if joint_p_uniform is not None else None
+            ),
+            "joint_log10_p_uniform_bright": (
+                float(joint_log10_uniform)
+                if joint_log10_uniform is not None else None
+            ),
+            "joint_probability_matched": (
+                float(joint_p_matched)
+                if joint_p_matched is not None else None
+            ),
+            "joint_log10_p_matched": (
+                float(joint_log10_matched)
+                if joint_log10_matched is not None else None
+            ),
+            "magnitude_matching": (
+                {
+                    "level_hierarchy": [
+                        "matched (headline): per-companion Rmag limit, "
+                        "faintest valid member for multi-object pairs; "
+                        "uniform_bright: Rmag<=19.1 for all companions; "
+                        "full_depth: legacy unfiltered density "
+                        "(sensitivity only)",
+                    ],
+                    "band": "Rmag",
+                    "uniform_bright_limit_mag": UNIFORM_BRIGHT_LIMIT,
+                    "density_curves_source": "step_22b_bright_density.json",
+                    "companion_photometry_source":
+                        "companion_photometry.csv",
+                    "issues_ref": "issues.md #141",
+                }
+                if bright is not None else None
+            ),
             "joint_probability_sdss_density": float(joint_p_sdss),
             "joint_log10_p_sdss_density": float(joint_log10_sdss),
             "joint_probability_empirical_density": (
@@ -636,10 +941,15 @@ class Step23ChanceAlignment:
                 "Under the chance-superposition hypothesis each pair is an "
                 "independent draw. The joint probability that all "
                 f"{len(catalog)} systems arise by chance is the product of the individual "
-                "probabilities, evaluated under both the published SDSS "
-                "DR16 quasar density and the empirical density measured in "
-                "the same fields by the association test; the headline "
-                "value is the more conservative of the two."
+                "probabilities. The headline value prices the null against "
+                "confirmed quasar-class objects at least as bright as each "
+                "companion (per-companion matched Rmag limit; the uniform "
+                "Rmag<=19.1 bright limit and the legacy full-depth density "
+                "are reported as sensitivity levels). Both reference "
+                "populations — the all-sky Milliquas catalogue and the "
+                "step_22 control fields — are evaluated and the larger "
+                "density per pair is kept, so the reported rejection "
+                "remains the conservative one."
             ),
         }
         json_path = self.results / "step_23_chance_alignment.json"

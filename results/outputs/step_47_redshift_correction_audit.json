@@ -41,15 +41,15 @@
         },
         {
           "quantity": "distance_inflation_factor",
-          "literature_value": 446.191036578893,
-          "archive_value": 361.0365565667098,
+          "literature_value": 446.19103657889275,
+          "archive_value": 361.0365565667096,
           "published_value": 361.0365565667098,
           "status": "recomputed_at_archive"
         },
         {
           "quantity": "fictitious_distance_gap_mpc",
-          "literature_value": 5377.124264065144,
-          "archive_value": 4348.608002403578,
+          "literature_value": 5377.124264065142,
+          "archive_value": 4348.6080024035755,
           "published_value": 4348.608002403578,
           "status": "recomputed_at_archive"
         },
@@ -104,8 +104,8 @@
       "pair_id": "NGC3628-XQSO",
       "channel": "redshift_dependent",
       "quantity": "distance_inflation_factor",
-      "literature_value": 446.191036578893,
-      "archive_value": 361.0365565667098,
+      "literature_value": 446.19103657889275,
+      "archive_value": 361.0365565667096,
       "published_value": 361.0365565667098,
       "status": "recomputed_at_archive"
     },
@@ -113,8 +113,8 @@
       "pair_id": "NGC3628-XQSO",
       "channel": "redshift_dependent",
       "quantity": "fictitious_distance_gap_mpc",
-      "literature_value": 5377.124264065144,
-      "archive_value": 4348.608002403578,
+      "literature_value": 5377.124264065142,
+      "archive_value": 4348.6080024035755,
       "published_value": 4348.608002403578,
       "status": "recomputed_at_archive"
     },
@@ -131,9 +131,9 @@
       "pair_id": "NGC3628-XQSO",
       "channel": "chance_alignment",
       "quantity": "p_chance",
-      "literature_value": 0.6395460641317638,
-      "archive_value": 0.6395460641317638,
-      "published_value": 0.6395460641317638,
+      "literature_value": 0.08471885340335217,
+      "archive_value": 0.08471885340335217,
+      "published_value": 0.0847188534033521,
       "status": "invariant"
     },
     {

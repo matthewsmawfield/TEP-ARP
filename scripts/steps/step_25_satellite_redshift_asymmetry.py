@@ -162,9 +162,14 @@ class Step25SatelliteRedshiftAsymmetry:
             self.data_processed / "satellite_redshift_offsets.csv",
             index=False)
 
-        from scipy.stats import binomtest, wilcoxon
+        from scipy.stats import binomtest, norm, wilcoxon
 
         def _stats(sub, label):
+            # issues.md #64 item 8: same group-aware standard as
+            # step 37 — rows within a nest share the dominant-galaxy
+            # velocity reference, so independent-row binomial values
+            # are retained only as labelled naive audit fields and a
+            # whole-nest sandwich supplies the reported p-value.
             n_pos = int((sub["dv_kms"] > 0).sum())
             n_neg = int((sub["dv_kms"] < 0).sum())
             n_tot = n_pos + n_neg
@@ -176,16 +181,45 @@ class Step25SatelliteRedshiftAsymmetry:
                     alternative="greater").pvalue)
             except Exception:
                 p_w = np.nan
-            return {
+            rec = {
                 "cut": label,
                 "n_satellites": int(n_tot),
                 "n_positive": n_pos,
                 "frac_positive": n_pos / n_tot if n_tot else np.nan,
                 "median_dv_kms": float(sub["dv_kms"].median())
                 if n_tot else np.nan,
-                "binomial_p_two_sided": p_bin,
+                "binomial_p_two_sided_independent_naive": p_bin,
                 "wilcoxon_p_positive": p_w,
             }
+            if n_tot >= 10:
+                d = sub.loc[(sub["dv_kms"] > 0)
+                            | (sub["dv_kms"] < 0), ["nest"]].copy()
+                d["y"] = (sub.loc[d.index, "dv_kms"] > 0) \
+                    .astype(np.int8).to_numpy()
+                n = len(d)
+                grp = d.groupby("nest", sort=False)["y"].agg(
+                    ["size", "sum"])
+                sizes = grp["size"].to_numpy(dtype=float)
+                pos = grp["sum"].to_numpy(dtype=float)
+                f = float(pos.sum() / n)
+                u = pos - f * sizes
+                se = float(np.sqrt(np.sum(u * u)) / n)
+                z = (f - 0.5) / se if se > 0 else np.nan
+                rec.update({
+                    "n_groups": int(len(grp)),
+                    "frac_positive_cluster_se": se,
+                    "cluster_z_vs_half": float(z) if se > 0 else np.nan,
+                    "cluster_p_two_sided": float(
+                        2.0 * norm.sf(abs(z))) if se > 0 else np.nan,
+                })
+            else:
+                rec.update({
+                    "n_groups": int(sub["nest"].nunique()),
+                    "frac_positive_cluster_se": np.nan,
+                    "cluster_z_vs_half": np.nan,
+                    "cluster_p_two_sided": np.nan,
+                })
+            return rec
 
         stats = [
             _stats(df, "all_offsets"),
@@ -224,8 +258,10 @@ class Step25SatelliteRedshiftAsymmetry:
             print_status(
                 f"{s['cut']}: {s['n_positive']}/{s['n_satellites']} "
                 f"positive ({s['frac_positive']:.3f}), median dV = "
-                f"{s['median_dv_kms']:.1f} km/s, binomial p = "
-                f"{s['binomial_p_two_sided']:.3g}", "TEST",
+                f"{s['median_dv_kms']:.1f} km/s, cluster p = "
+                f"{s['cluster_p_two_sided']:.3g} (naive "
+                f"{s['binomial_p_two_sided_independent_naive']:.3g})",
+                "TEST",
             )
 
         # Per-group mean offset: does the dominant galaxy sit on the

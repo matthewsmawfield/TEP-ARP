@@ -1,13 +1,13 @@
-[11:35:03] [PROCESS] Generating manuscript figures...
-[11:35:04] [SUCCESS] Saved figure: step_41_pair_gallery.png
-[11:35:04] [SUCCESS] Saved figure: step_41_field_transition.png
-[11:35:04] [SUCCESS] Saved figure: step_41_chance_alignment.png
-[11:35:04] [SUCCESS] Saved JSON: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/step_41_manuscript_figures.json
-[11:35:04] [SUCCESS] Manuscript figures complete.
-[11:35:04] [SUCCESS] step_41 completed in 0.4s
-[11:35:04] [INFO] 
-[11:35:04] [INFO] ================================================================================
-[11:35:04] [INFO]    Pipeline complete: 33 succeeded, 0 failed, 573.2s total
-[11:35:04] [INFO] ================================================================================
-[11:35:04] [INFO] 
-[11:35:04] [SUCCESS] Saved run manifest: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/pipeline_run_manifest.json
+[21:39:05] [PROCESS] Generating manuscript figures...
+[21:39:07] [SUCCESS] Saved figure: step_41_pair_gallery.png
+[21:39:07] [SUCCESS] Saved figure: step_41_field_transition.png
+[21:39:07] [SUCCESS] Saved figure: step_41_chance_alignment.png
+[21:39:07] [SUCCESS] Saved JSON: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/step_41_manuscript_figures.json
+[21:39:07] [SUCCESS] Manuscript figures complete.
+[21:39:07] [SUCCESS] step_41 completed in 1.9s
+[21:39:07] [INFO] 
+[21:39:07] [INFO] ================================================================================
+[21:39:07] [INFO]    Pipeline complete: 1 succeeded, 0 failed, 1.9s total
+[21:39:07] [INFO] ================================================================================
+[21:39:07] [INFO] 
+[21:39:07] [SUCCESS] Saved run manifest: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/pipeline_run_manifest.json

@@ -1,5 +1,5 @@
-v0.4 (Pasadena) — 17 October 2026 — Emission-localization forward model, Ly-alpha path-length audit, and corpus resync
+v0.5 (Pasadena) — 15 December 2026 — Action-derived conformal redshift ceiling audit and bright-quasar surface-density calibration
 
-- Added the emission-localization and intrinsic-conformal-factor analysis separating foreground-halo absorption ordering from co-distance claims across historical discordant-redshift candidate pairs
-- Documented the Ly-alpha forest path-length falsification on NGC 3067-3C 232 while isolating unadjudicated candidate pairs (Mrk 205-NGC 4319, NGC 7603) for independent distance and spectroscopic tests
-- Corrected the companion Mount Wilson Paradigm (Paper 30) Zenodo DOI and synchronized the shared core library to the selected two-branch kinetic sector
+- Derived the quantitative intrinsic conformal-redshift ceiling permitted by universal coupling and two-branch screening, confining local proper-time shifts strictly to foreground-halo kinematics and excluding cosmological quasar redshifts
+- Added the all-sky Milliquas bright-quasar surface-density calibration to anchor chance-alignment Poisson probabilities against empirical magnitude-limited sky densities
+- Refined the operational boundary between intervening Lyman-alpha absorption tomography and localized halo proper-time gradients, and updated companion references

@@ -21,7 +21,7 @@ when a required input is missing.
 
 ## Pipeline Structure
 
-The pipeline consists of 38 registered steps in 5 blocks:
+The pipeline consists of 39 registered steps in 5 blocks:
 
 ### Block 0: Data Ingestion & Target Catalog (Steps 00-05)
 - `step_00_arp_pair_catalog.py` — Twelve discordant pairs with published redshifts, separations, and connection evidence
@@ -55,7 +55,7 @@ The pipeline consists of 38 registered steps in 5 blocks:
 - `step_45_candidate_sweep.py` — Perfect-pair candidate sweep in three channels: (A) DESI-DR1 zlya QSO catalogue cross-matched to 2MRS hosts at 100", spectra retrieved via SPARCL, forest transmission measured with the step_42 statistic; (B) UV-excess point-source census within 2' of each host with spectroscopy cross-check; (C) re-derivation of step_42 z-suspect spectra via multi-line scoring with forest re-measured at corrected redshift
 - `step_48_falsification_adjudication.py` — Pair-level adjudication ledger separating decisive tests, non-discriminating archival coverage and untested pairs; de-duplicates repeated DESI projections and SDSS/DESI overlaps, excludes rejected catalogue redshifts from the strong-forest denominator, and reports the exact zero-event population bound
 
-### Block III: Field-Gradient Inference (Steps 30-39)
+### Block III: Field-Gradient Inference (Steps 30-39, 49)
 - `step_30_bridge_redshift_transect.py` — Four-point NGC 7603 transect fits across all profile families
 - `step_31_mcmc_field_profile.py` — emcee MCMC posterior on nested-wells depths and shared width (Metropolis fallback)
 - `step_32_pair_sample_statistics.py` — A_int distribution and separation-scaling statistics
@@ -65,6 +65,7 @@ The pipeline consists of 38 registered steps in 5 blocks:
 - `step_37_sdss_companion_asymmetry.py` — Survey-scale satellite redshift asymmetry on SDSS DR10 groups (Tempel et al. 2017) with volume-limited, dust, mock-interloper, spectroscopic-quality and spectral-class controls
 - `step_38_xray_population_test.py` — X-ray-selected quasar overdensity on 2MRS parents, decomposed by pointed versus coverage-uniform RASS catalogue identifiers
 - `step_39_temporal_well_solution.py` — Explicit temporal-well field solution: inward roll on the engine geometry with the established exterior boundary condition
+- `step_49_emission_localization.py` — Emission-region localization: measured flagship line widths and the well-enclosure energetic ledger
 
 ### Block IV: Synthesis & Figures (Steps 40-41, 47)
 - `step_40_falsification_summary.py` — Falsification summary for TEP proximity versus chance superposition, including the pointed-coverage-corrected X-ray joint probability
@@ -90,7 +91,7 @@ python3 scripts/generate_site_pdf.py
 python3 scripts/generate_site_pdf.py --quality high --wait-time 10
 ```
 
-Generates `G37-TEP-ARP-v0.4-Pasadena.pdf` from the built static site (root and
+Generates `G37-TEP-ARP-v0.5-Pasadena.pdf` from the built static site (root and
 `site/public/docs/`). Requires the site to be built first (`cd site && npm run build`).
 
 ## Utilities

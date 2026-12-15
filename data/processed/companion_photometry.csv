@@ -1,0 +1,22 @@
+pair_id,resolved_name,matched_name,matched_type,match_separation_arcsec,Rmag,Bmag,z_milliquas,provenance
+NGC4319-Mrk205,MRK 0205,MARK 205,ARX,0.09881835346460902,14.29,15.65,0.07,milliquas_cone_match_6arcsec
+NGC7603-NGC7603B,NGC 7603B,,,,,,,no_milliquas_match_within_6arcsec
+NGC3067-3C232,3C 232,3C 232,AR2X,0.01368000000371078,16.03,16.06,0.531,milliquas_cone_match_6arcsec
+NGC1073-QSOs,QSO B0240+011,NGC 1073 U2,QX,0.00722821671912435,18.09,18.15,0.598,milliquas_cone_match_6arcsec
+NGC1073-QSOs,QSO B0241+011,PKS 0241+011,QRX,0.004238127572143949,19.08,20.25,1.4,milliquas_cone_match_6arcsec
+NGC1073-QSOs,[VV96] J024333.6+012222,NGC 1073 U1,QX,0.013499760255700977,19.72,19.91,1.941,milliquas_cone_match_6arcsec
+NGC7319-QSO,[VV2006] J223603.7+335824,Q 2233+337,QX,0.4147816284348157,21.8,22.2,2.114,milliquas_cone_match_6arcsec
+NGC1199-companion,2MASXi J0303366-153740,,,,,,,no_milliquas_match_within_6arcsec
+NGC3628-XQSO,WEE 51,WEE 51,QX,0.0,19.36,19.6,1.499,milliquas_cone_match_6arcsec
+NGC4258-QSOs,SDSS J121902.21+470505.4,,,,,,,no_milliquas_match_within_6arcsec
+NGC4258-QSOs,SDSS J121952.31+472058.5,Q J1219+473,QRX,0.004168365215616374,19.13,19.19,0.654,milliquas_cone_match_6arcsec
+NGC2639-QSOs,SDSS J084331.40+500227.0,,,,,,,no_milliquas_match_within_6arcsec
+NGC2639-QSOs,SDSS J084326.65+500845.6,,,,,,,no_milliquas_match_within_6arcsec
+NGC1097-jetQSOs,CEMM J1779.9BL  2,,,,,,,no_milliquas_match_within_6arcsec
+NGC1097-jetQSOs,WISP 257  129,,,,,,,no_milliquas_match_within_6arcsec
+NGC1232-NGC1232A,NGC 1232A,,,,,,,no_milliquas_match_within_6arcsec
+NGC3516-Qchain,[VV98] J110833.2+722610,1WGA J1108.5+7226,QRX,0.009933686425574914,18.75,20.26,0.328,milliquas_cone_match_6arcsec
+NGC3516-Qchain,1WGA J1106.2+7244,1WGA J1106.2+7244,QX,0.0,18.56,19.13,0.69,milliquas_cone_match_6arcsec
+NGC3516-Qchain,NuSTAR J110752+7230.7,,,,,,,no_milliquas_match_within_6arcsec
+NGC3516-Qchain,1WGA J1105.4+7238,1WGA J1105.4+7238,QX,0.0,19.04,20.08,1.399,milliquas_cone_match_6arcsec
+NGC3516-Qchain,1WGA J1107.7+7232,1WGA J1107.7+7232,QRX,0.0,18.06,18.6,2.1,milliquas_cone_match_6arcsec

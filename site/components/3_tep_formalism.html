@@ -44,11 +44,10 @@
 <p>
     For an object whose local field is continuous with the ambient
     environment, $A_{\rm int} \to 1$ and the redshift reduces to
-    the background term. For an object sitting deep inside
-    its own temporal well&mdash;a compact, high-surface-density
-    source such as a quasar nucleus&mdash;$A_{\rm int} &lt; 1$ and
-    the observed redshift exceeds, potentially by a large factor,
-    the value its distance alone would imply.
+    the background term. For an object sitting inside
+    its own local gravitational and temporal well, $A_{\rm int} &lt; 1$ and
+    the observed redshift receives a positive local increment above
+    the ambient background value; how large an intrinsic conformal shift Paper&nbsp;0's screened two-branch action actually permits for bound non-horizon line-emitting gas is derived in Section&nbsp;2.4.
 </p>
 
 <h3>2.1 The Pair Diagnostic</h3>
@@ -205,19 +204,26 @@
     supply, because it predicts no ordering at all.
 </p>
 
-<h3>2.4 Relation to the Wider TEP Corpus</h3>
+<h3>2.4 Two-Branch Action Ceiling and Relation to the Wider TEP Corpus</h3>
 
 <p>
-    The decomposition used here is not a new mechanism introduced
-    for the Arp problem; it is the application of the corpus's
-    fixed scalar sector to a new observable. The ambient-vs-local
-    separation of $A$ is the same nesting of clock rates that the
-    framework uses from the screened Solar-System limit, through
-    galactic and void scales, to the strong-field temporal wells
-    and the temporal horizon. What the Arp pairs add is a
-    uniquely clean geometry: two emitters at a common, physically
-    connected location whose redshift ratio isolates the intrinsic
-    factor with no dependence on the cosmological model. The pairs
-    are, in effect, naturally occurring differential-clock
-    experiments distributed across the sky.
+    The decomposition used here introduces no separate mechanism
+    for the Arp problem; it applies the corpus's
+    fixed zero-parameter scalar sector directly. In Paper&nbsp;0's selected two-branch kinetic completion, the inhomogeneous stationary field $u_{\rm grav}(\mathbf{x})$ around a baryonic mass distribution with Newtonian acceleration $g_b(r)$ obeys the flux-conservation law
+</p>
+
+<div class="equation">
+    \begin{equation}\frac{k}{\sqrt{2}}\,q\,y_{\rm tb}^2 + q^2 y_{\rm tb}^3 = 1 , \qquad q \equiv \frac{g_b}{g_t} , \qquad g_t = \frac{c H_0^{\rm drift}}{2|\beta_A|} = 3.40\times 10^{-10}\ {\rm m\,s^{-2}} ,\end{equation}
+</div>
+
+<p>
+    with $k = 16.03$ fixed by $a_0 = 1.20\times 10^{-10}\ {\rm m\,s^{-2}}$ and $\beta_A = -1$. Because the radial scalar gradient satisfies ${\rm d}u_{\rm grav}/{\rm d}r = -2|\beta_A| y_{\rm tb}(g_b) g_b / c^2$, the total stationary matter-clock lapse potential $-\ln N_{\rm TEP}(r) \simeq |\Phi_{\rm dyn}(r)|/c^2$ integrates both the bare metric potential and the screened two-branch scalar potential:
+</p>
+
+<div class="equation">
+    \begin{equation}-\ln N_{\rm TEP}(r_{\rm emit}) \simeq \int_{r_{\rm emit}}^{\infty}\bigl[1 + 2\beta_A^2\,y_{\rm tb}(g_b)\bigr]\frac{g_b(r)}{c^2}\,{\rm d}r .\end{equation}
+</div>
+
+<p>
+    In the deep high-acceleration regime of a quasar broad-line region ($r_{\rm BLR} \simeq 8.35\times 10^3\,R_S$ constrained by measured $\mathrm{C\ IV}\ \mathrm{FWHM} = 3{,}154.6\ {\rm km\,s^{-1}}$, $q \simeq 6.1\times 10^6 \gg 1$), cubic kinetic screening enforces $y_{\rm tb} \simeq q^{-2/3} = 2.84\times 10^{-5}$, capping the combined host-galaxy plus broad-line-region intrinsic redshift to $\Delta z_{\rm int}^{\rm TEP} \le 6.37\times 10^{-5}$ ($c\Delta z_{\rm int} \le 19.1\ {\rm km\,s^{-1}}$; narrow-line <code>O III]</code> ceiling $\Delta z_{\rm int}^{\rm TEP} \le 4.94\times 10^{-6}$, $1.5\ {\rm km\,s^{-1}}$). Conversely, in extended galaxy subhalos and bound galaxy groups ($q \sim 0.1$&ndash;$3$, $y_{\rm tb} \sim 0.2$&ndash;$0.8$), the two-branch scalar potential contributes $c\Delta z_{\rm int} \simeq 1.9$&ndash;$3.0\ {\rm km\,s^{-1}}$ on top of Newtonian gravitational redshift. Confronting the conditional pair diagnostic $A_{\rm pair}(Q) = (1+z_G)/(1+z_Q)$ across Arp's historical catalogue and across $162{,}650$ bound SDSS group satellites therefore tests both the $\Delta z_{\rm int}^{\rm TEP} \lesssim 10^{-4}$ quasar ceiling and the few-${\rm km\,s^{-1}}$ group-scale chronometric regime within one fixed action.
 </p>

@@ -79,3 +79,8 @@ data/raw/alma/
 data/raw/keck_lris/
 data/raw/desi_candidate_spectra.json
 data/raw/desi_zlya_qso_cat.fits
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/
+data/raw/*.tsv

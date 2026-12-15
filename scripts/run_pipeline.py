@@ -55,15 +55,16 @@ Pipeline Blocks:
     - Poisson chance-alignment probabilities
     - Pair-level path-length adjudication and population-control ledger
 
-  Block III (Steps 30-33): Field-Gradient Inference
+  Block III (Steps 30-35, 37-39, 49): Field-Gradient Inference
     - NGC 7603 four-point transect profile fits
     - MCMC posterior on the profile shape parameter
     - Pair-sample statistics (distribution, separation scaling)
     - Residuals analysis of the profile fits
 
-  Block IV (Steps 40-41, 47): Synthesis & Figures
+  Block IV (Steps 40-41, 47, 50): Synthesis & Figures
     - Falsification summary
     - Manuscript figure generation
+    - Redshift-correction sensitivity and Paper-0 theoretical-ceiling synthesis
 
 Usage:
     python3 scripts/run_pipeline.py
@@ -180,6 +181,8 @@ PIPELINE = [
      "Manuscript figure generation from all results"),
     ("IV", 47, "scripts.steps.step_47_redshift_correction_audit", "Step47RedshiftCorrectionAudit",
      "Redshift-correction sensitivity audit: downstream propagation and z-independent channels"),
+    ("IV", 50, "scripts.steps.step_50_theoretical_ceiling_audit", None,
+     "Paper-0 theoretical kinematic ceiling and Ly-alpha forest falsification synthesis"),
 ]
 
 
@@ -367,6 +370,7 @@ def main():
     # Provenance manifest: environment, per-step status, output inventory.
     outputs_dir = PROJECT_ROOT / "results" / "outputs"
     figures_dir = PROJECT_ROOT / "results" / "figures"
+    is_full_run = len(steps_to_run) == len(PIPELINE)
     manifest = {
         "pipeline": "TEP-ARP",
         "title": (
@@ -374,7 +378,7 @@ def main():
             "Gradients and the Spatial Proximity of Discordant Pairs"
         ),
         "run_mode": (
-            "full" if len(steps_to_run) == len(PIPELINE)
+            "full" if is_full_run
             else f"partial ({len(steps_to_run)} steps)"
         ),
         "environment": collect_environment(),
@@ -392,7 +396,15 @@ def main():
             ),
         },
     }
-    manifest_path = outputs_dir / "pipeline_run_manifest.json"
+    if is_full_run:
+        # Only a complete end-to-end run may write the canonical
+        # manifest, so the archived file is always evidence that the
+        # whole pipeline ran together.
+        manifest_path = outputs_dir / "pipeline_run_manifest.json"
+    else:
+        # Partial runs must never overwrite the canonical full-run
+        # manifest: they write a clearly labelled side manifest.
+        manifest_path = outputs_dir / "pipeline_run_manifest_partial.json"
     with open(manifest_path, "w") as f:
         json.dump(manifest, f, indent=2)
     print_status(f"Saved run manifest: {manifest_path}", "SUCCESS")

@@ -22,10 +22,10 @@
         each manuscript section. These are the only files that should
         be edited; all other formats are auto-generated.</li>
     <li><em>scripts/steps/</em>&mdash;Reproducible analysis pipeline
-        with 38 registered step scripts organized into five blocks
+        spanning <code>step_01</code> through <code>step_50_theoretical_ceiling_audit.py</code>, organized into five blocks
         (data ingestion and target catalogue, TEP formalism,
         physical-connection evidence, field-gradient inference,
-        and synthesis / figures).</li>
+        and theoretical-ceiling / falsification synthesis).</li>
     <li><em>core/</em>&mdash;Shared TEP framework Python
         modules (scalar field, conformal scaling, screening,
         cosmology, constants).</li>
@@ -46,7 +46,7 @@
 python3 scripts/run_pipeline.py</code></pre>
 
 <p>
-    This executes all 38 registered step scripts in sequence, populating
+    This executes all 40 registered step scripts in sequence, populating
     <code>results/figures/</code> and <code>results/outputs/</code>
     with fresh data. Individual blocks or steps can be run
     selectively:
@@ -65,7 +65,7 @@ python3 scripts/run_pipeline.py --step 23      # Single step only</code></pre>
 <pre><code>python3 -m pytest scripts/tests/ -v</code></pre>
 
 <p>
-    The pipeline is fully implemented and all 38 registered steps run
+    The pipeline is fully implemented and all 40 registered steps run
     successfully against real published data. The pipeline structure,
     data sources, and analysis methodology are documented in
     <code>scripts/README.md</code>.
@@ -84,7 +84,7 @@ npm run build</code></pre>
 <p>
     This generates the static site in <code>site/dist/</code> and the
     markdown version at the repository root
-    (<code>G37-TEP-ARP-v0.4-Pasadena.md</code>). A PDF can be
+    (<code>G37-TEP-ARP-v0.5-Pasadena.md</code>). A PDF can be
     generated from the built site:
 </p>
 
@@ -158,7 +158,7 @@ npm run build</code></pre>
   year         = {2026},
   doi          = {10.5281/zenodo.22938153},
   url          = {https://doi.org/10.5281/zenodo.22938153},
-  note         = {Preprint, Version v0.4 (Pasadena)}
+  note         = {Preprint, Version v0.5 (Pasadena)}
 }</code></pre>
 
 <h3>Contact</h3>

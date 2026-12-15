@@ -3,28 +3,28 @@
   "title": "Temporal Equivalence Principle: Localized Proper-Time Gradients and the Spatial Proximity of Discordant Pairs",
   "run_mode": "partial (1 steps)",
   "environment": {
-    "generated_utc": "2026-10-16T20:58:48+00:00",
+    "generated_utc": "2026-12-10T12:44:06+00:00",
     "python_version": "3.13.5",
     "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
     "packages": {
       "numpy": "2.1.3",
       "pandas": "2.2.3",
-      "astropy": "7.1.1",
+      "astropy": "8.0.3",
       "astroquery": "0.4.11",
-      "scipy": "1.14.1",
+      "scipy": "1.18.1",
       "matplotlib": "3.9.2",
       "emcee": "3.1.6",
       "corner": "2.2.3",
       "requests": "2.32.4"
     },
-    "git_commit": "7586d6cd73541f41ad915c5ad83618e660f38ca9",
+    "git_commit": "ca1a82b29aed082065553c179bda132578545cd5",
     "git_dirty": true,
     "manuscript_version": {
       "version": "0.4",
       "codename": "Pasadena",
       "first_published": "2026-09-24",
-      "last_updated": "2026-10-16",
-      "date": "2026-10-16",
+      "last_updated": "2026-10-17",
+      "date": "2026-10-17",
       "doi": "10.5281/zenodo.22938153",
       "status": "Preprint (Draft)",
       "description": "Paper 37: TEP-ARP \u2014 Localized Proper-Time Gradients and the Spatial Proximity of Discordant Pairs. Application of the Temporal Equivalence Principle to Halton Arp's discordant quasar-galaxy pairs. The intrinsic conformal factor A_int = (1+z_G)/(1+z_Q) isolates a distance-independent proper-time gradient; luminous bridges, foreground absorption systems, and Poisson chance-alignment statistics demonstrate spatial proximity.",
@@ -35,20 +35,20 @@
   "n_steps_run": 1,
   "n_succeeded": 1,
   "n_failed": 0,
-  "total_elapsed_s": 0.61,
+  "total_elapsed_s": 0.09,
   "steps": [
     {
-      "step": "step_49",
-      "block": "III",
-      "description": "Emission-region localization: measured flagship line widths + well-enclosure energetic ledger",
+      "step": "step_50",
+      "block": "IV",
+      "description": "Paper-0 theoretical kinematic ceiling and Ly-alpha forest falsification synthesis",
       "status": "ok",
-      "elapsed_s": 0.61
+      "elapsed_s": 0.09
     }
   ],
   "outputs": {
     "results": [
       ".gitkeep",
-      "pipeline_run_manifest.json",
+      "pipeline_run_manifest_partial.json",
       "step_00_arp_pair_catalog.json",
       "step_01_ned_verification.json",
       "step_02_optical_imaging.json",
@@ -62,6 +62,7 @@
       "step_20_bridge_morphology.json",
       "step_21_absorption_systems.json",
       "step_22_quasar_galaxy_association.json",
+      "step_22b_bright_density.json",
       "step_23_chance_alignment.json",
       "step_24_forward_crosscorrelation.json",
       "step_25_satellite_redshift_asymmetry.json",
@@ -89,7 +90,8 @@
       "step_46_xray_column_density_test.json",
       "step_47_redshift_correction_audit.json",
       "step_48_falsification_adjudication.json",
-      "step_49_emission_localization.json"
+      "step_49_emission_localization.json",
+      "step_50_theoretical_ceiling_audit.json"
     ],
     "figures": [
       ".gitkeep",

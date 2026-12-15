@@ -1,0 +1,71 @@
+{
+  "step": "step_50_theoretical_ceiling_audit",
+  "status": "PASS",
+  "action_ceiling_regimes": {
+    "sdss_bright_satellite_subhalo": {
+      "u_total": 6.304771747883298e-06,
+      "u_scalar_only": 4.352049805230776e-06,
+      "delta_z_total": 6.304791622998464e-06,
+      "c_delta_z_total_kms": 1.890128977836519,
+      "c_delta_z_scalar_kms": 1.3047145475378426,
+      "y_tb_at_emitter": 0.3078681913964628,
+      "g_b_over_g_t_at_emitter": 0.9083814547614808
+    },
+    "sdss_rich_group_halo": {
+      "u_total": 9.968328662139892e-06,
+      "u_scalar_only": 8.43842740037834e-06,
+      "delta_z_total": 9.96837834609314e-06,
+      "c_delta_z_total_kms": 2.988444646649237,
+      "c_delta_z_scalar_kms": 2.529787565713317,
+      "y_tb_at_emitter": 1.3976731271812124,
+      "g_b_over_g_t_at_emitter": 0.04491312616447607
+    },
+    "massive_host_galaxy_core": {
+      "u_total": 3.7713761284459745e-06,
+      "u_scalar_only": 2.5939384925206484e-06,
+      "delta_z_total": 3.771383240093866e-06,
+      "c_delta_z_total_kms": 1.130632251607744,
+      "c_delta_z_scalar_kms": 0.7776442051537623,
+      "y_tb_at_emitter": 0.25868232629090865,
+      "g_b_over_g_t_at_emitter": 1.2809597858159947
+    },
+    "quasar_NLR_OIII_kinematic_bound": {
+      "measured_OIII_fwhm_kms": 441.4174625597563,
+      "virial_potential_u": 1.1729066195188492e-06,
+      "total_host_plus_NLR_delta_z_ceiling": 4.9442905474679535e-06,
+      "total_c_delta_z_ceiling_kms": 1.4822610162915835
+    },
+    "quasar_BLR_CIV_kinematic_bound": {
+      "measured_CIV_fwhm_kms": 3154.609191101194,
+      "r_BLR_over_R_S": 8346.693350967806,
+      "g_BLR_over_g_t": 6422896.662903876,
+      "two_branch_screening_y_BLR": 2.8364486220188902e-05,
+      "virial_potential_u": 5.990736013181094e-05,
+      "total_host_plus_BLR_delta_z_ceiling": 6.368053785363783e-05,
+      "total_c_delta_z_ceiling_kms": 19.09094496990413
+    }
+  },
+  "observational_concordance": {
+    "sdss_dr10_162650_satellites": {
+      "observed_bright_offset_kms": 5.9,
+      "f_plus": 0.5075,
+      "p_value": 1.2e-07,
+      "predicted_action_scale_kms": [
+        1.89,
+        2.99
+      ],
+      "verdict": "CONCORDANT_WITH_PAPER0_ACTION"
+    },
+    "arp_order_unity_quasar_codistance": {
+      "required_delta_z": [
+        0.1,
+        2.1
+      ],
+      "paper0_kinematic_ceiling_delta_z": 6.368053785363783e-05,
+      "shortfall_orders_of_magnitude": 4.1959932771504045,
+      "catalog_lya_decisive_tests": "1 falsified in 1 decisive catalogue-pair test",
+      "sdss_desi_projected_quasar_controls": "18/18 normal cosmological Ly-alpha forests (0 proximity candidates)",
+      "verdict": "EXCLUDED_BY_PAPER0_CEILING_AND_LYA_TOMOGRAPHY"
+    }
+  }
+}

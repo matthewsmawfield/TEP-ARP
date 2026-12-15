@@ -94,6 +94,8 @@ class Step40FalsificationSummary:
             self.results / "step_35_well_depth_correlates.json")
         s37 = _load_json(
             self.results / "step_37_sdss_companion_asymmetry.json")
+        s48 = _load_json(
+            self.results / "step_48_falsification_adjudication.json")
 
         rows = []
 
@@ -114,10 +116,19 @@ class Step40FalsificationSummary:
             rows.append({
                 "test": "Foreground absorption ordering",
                 "observable": "z_abs = z_G in companion spectra",
-                "tep_prediction": "absorber and companion share a local volume",
-                "std_prediction": "coincidental halo intersection of a background source",
-                "result": f"{s21['n_systems']} absorption systems across {s21['n_pairs_with_absorption']} pairs",
-                "verdict": "physical_association_proven",
+                "tep_prediction": (
+                    "foreground absorber at z_G fixes the line-of-sight "
+                    "ordering between host and companion"
+                ),
+                "std_prediction": (
+                    "coincidental halo intersection of a background source"
+                ),
+                "result": (
+                    f"{s21['n_systems']} absorption systems across "
+                    f"{s21['n_pairs_with_absorption']} pairs; ordering "
+                    "evidence only — does not establish co-distance"
+                ),
+                "verdict": "line_of_sight_ordering_measured",
             })
 
         # 3. Bridge morphology: targeted where a luminous structure is
@@ -602,7 +613,7 @@ class Step40FalsificationSummary:
                 sqs = (
                     f"; clean-spectrum subset f_+ = "
                     f"{cs['frac_positive']:.4f} (n = {cs['n_satellites']}, "
-                    f"p = {cs['binomial_p_vs_half']:.3g})"
+                    f"cluster-robust p = {cs['cluster_p_vs_half']:.3g})"
                 )
             amp = (s37.get("amplitude_scaling") or {}).get(
                 "by_satellite_M_r", [])
@@ -629,7 +640,7 @@ class Step40FalsificationSummary:
                 "result": (
                     f"{s37['n_satellites']} satellites; bound "
                     f"f_+ = {bnd.get('frac_positive', float('nan')):.4f} "
-                    f"(p = {bnd.get('binomial_p_vs_half', float('nan')):.3g}), "
+                    f"(cluster-robust p = {bnd.get('cluster_p_vs_half', float('nan')):.3g}), "
                     f"Ngal>=10 f_+ = {big.get('frac_positive', float('nan')):.3f}"
                     f"{vl_str}{sqs}{amp_str}"
                 ),
@@ -811,14 +822,25 @@ class Step40FalsificationSummary:
         print_status(f"Saved falsification table: {csv_path} ({len(df)} tests)", "SUCCESS")
 
         n_tep = int((df["verdict"] == "consistent_with_tep").sum())
-        n_assoc = int((df["verdict"] == "physical_association_proven").sum())
+        n_ordering = int(
+            (df["verdict"] == "line_of_sight_ordering_measured").sum())
         n_rej = int((df["verdict"] == "chance_hypothesis_rejected").sum())
         n_tep_rej = int((df["verdict"] == "tep_rejected").sum())
+
+        # Co-distance status is adjudicated by step_48, which separates
+        # line-of-sight ordering from confirmed co-distance.  Step 40
+        # defers to that ledger rather than counting ordering evidence
+        # as proven association (Issue #65).
+        n_codist = (
+            s48["catalogue_pair_ledger"]["n_confirmed_codistant"]
+            if s48 is not None else None
+        )
 
         summary = {
             "n_tests": len(df),
             "n_consistent_with_tep": n_tep,
-            "n_association_proven": n_assoc,
+            "n_co_distance_confirmed": n_codist,
+            "n_ordering_measured": n_ordering,
             "n_chance_rejected": n_rej,
             "n_tep_rejected": n_tep_rej,
             "tests": rows,
@@ -830,7 +852,7 @@ class Step40FalsificationSummary:
                     "22": s22, "23": s23, "24": s24, "25": s25, "26": s26,
                     "27": s27, "28": s28, "29": s29, "30": s30,
                     "31": s31, "32": s32, "33": s33, "34": s34,
-                    "35": s35, "37": s37, "38": s38,
+                    "35": s35, "37": s37, "38": s38, "48": s48,
                 }.items() if v is None
             ],
         }
@@ -840,7 +862,8 @@ class Step40FalsificationSummary:
         print_status(f"Saved JSON: {json_path}", "SUCCESS")
         print_status(
             f"Falsification summary: {len(df)} tests — {n_tep} TEP-consistent, "
-            f"{n_assoc} association-proven, {n_rej} chance-rejected, {n_tep_rej} TEP-rejected.",
+            f"{n_ordering} ordering-measured, {n_codist} co-distance-confirmed, "
+            f"{n_rej} chance-rejected, {n_tep_rej} TEP-rejected.",
             "TEST",
         )
         print_status("Falsification summary complete.", "SUCCESS")

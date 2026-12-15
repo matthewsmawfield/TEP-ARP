@@ -7,73 +7,73 @@
   "n_pairs": 12,
   "max_mu_minus_1_pct": 38.39887475731389,
   "max_mu_pair": "NGC7319-QSO",
-  "joint_p_baseline": 6.459439984318038e-14,
-  "joint_p_lensed": 1.1105354619483293e-13,
-  "joint_log10_p_lensed": -12.954467568873651,
-  "joint_p_inflation_factor": 1.7192441831558796,
+  "joint_p_baseline": 1.112126820053476e-31,
+  "joint_p_lensed": 2.0044213592902255e-31,
+  "joint_log10_p_lensed": -30.698010978024723,
+  "joint_p_inflation_factor": 1.8023316434305972,
   "sensitivity_grid": [
     {
       "sigma_v_kms": 250.0,
       "alpha_qlf": 1.5,
-      "joint_probability": 7.748750214232699e-14,
-      "joint_log10_p": -13.110768338633262,
-      "inflation_vs_baseline": 1.1996009302733357
+      "joint_probability": 1.3560885396429e-31,
+      "joint_log10_p": -30.86771195425728,
+      "inflation_vs_baseline": 1.2193650177213542
     },
     {
       "sigma_v_kms": 250.0,
       "alpha_qlf": 2.0,
-      "joint_probability": 9.295024403233529e-14,
-      "joint_log10_p": -13.03174946569028,
-      "inflation_vs_baseline": 1.4389830118090121
+      "joint_probability": 1.6535457054327986e-31,
+      "joint_log10_p": -30.78158379630944,
+      "inflation_vs_baseline": 1.4868319652189386
     },
     {
       "sigma_v_kms": 250.0,
       "alpha_qlf": 2.5,
-      "joint_probability": 1.114938581634307e-13,
-      "joint_log10_p": -12.952749055837325,
-      "inflation_vs_baseline": 1.7260607488282405
+      "joint_probability": 2.0162222902531302e-31,
+      "joint_log10_p": -30.6954615882442,
+      "inflation_vs_baseline": 1.8129427812523944
     },
     {
       "sigma_v_kms": 300.0,
       "alpha_qlf": 1.5,
-      "joint_probability": 8.469993881449127e-14,
-      "joint_log10_p": -13.072116903394658,
-      "inflation_vs_baseline": 1.3112582363195926
+      "joint_probability": 1.4930627297750423e-31,
+      "joint_log10_p": -30.82592194537421,
+      "inflation_vs_baseline": 1.3425291997753
     },
     {
       "sigma_v_kms": 300.0,
       "alpha_qlf": 2.0,
-      "joint_probability": 1.1105354619483293e-13,
-      "joint_log10_p": -12.954467568873651,
-      "inflation_vs_baseline": 1.7192441831558796
+      "joint_probability": 2.0044213592902255e-31,
+      "joint_log10_p": -30.698010978024723,
+      "inflation_vs_baseline": 1.8023316434305972
     },
     {
       "sigma_v_kms": 300.0,
       "alpha_qlf": 2.5,
-      "joint_probability": 1.4559313097283043e-13,
-      "joint_log10_p": -12.836859114384021,
-      "inflation_vs_baseline": 2.253959032459399
+      "joint_probability": 2.6908270890749974e-31,
+      "joint_log10_p": -30.570114208840963,
+      "inflation_vs_baseline": 2.4195325933652154
     },
     {
       "sigma_v_kms": 400.0,
       "alpha_qlf": 1.5,
-      "joint_probability": 1.1031939996839625e-13,
-      "joint_log10_p": -12.957348108970741,
-      "inflation_vs_baseline": 1.7078787052163211
+      "joint_probability": 1.9809913408191994e-31,
+      "joint_log10_p": -30.70311742281716,
+      "inflation_vs_baseline": 1.7812638856456535
     },
     {
       "sigma_v_kms": 400.0,
       "alpha_qlf": 2.0,
-      "joint_probability": 1.88349089101976e-13,
-      "joint_log10_p": -12.725036475800199,
-      "inflation_vs_baseline": 2.915873350619282
+      "joint_probability": 3.528203577968898e-31,
+      "joint_log10_p": -30.452446363949015,
+      "inflation_vs_baseline": 3.172483132633422
     },
     {
       "sigma_v_kms": 400.0,
       "alpha_qlf": 2.5,
-      "joint_probability": 3.214458456484315e-13,
-      "joint_log10_p": -12.49289218266846,
-      "inflation_vs_baseline": 4.976373283579141
+      "joint_probability": 6.282760617668279e-31,
+      "joint_log10_p": -30.201849487221235,
+      "inflation_vs_baseline": 5.64932029727165
     }
   ],
   "verdict": "magnification bias is bounded at the percent level and cannot generate the observed joint improbability"

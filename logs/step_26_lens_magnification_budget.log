@@ -1,16 +1,22 @@
-[11:28:47] [PROCESS] Computing gravitational-lensing magnification budget...
-[11:28:47] [SUCCESS] Saved lensing budget: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/data/processed/lens_magnification_budget.csv (36 pair-rows)
-[11:28:47] [TEST] sigma_v=250.0 km/s, alpha=1.5: joint P = 7.749e-14 (baseline 6.459e-14, x1.200)
-[11:28:47] [TEST] sigma_v=250.0 km/s, alpha=2.0: joint P = 9.295e-14 (baseline 6.459e-14, x1.439)
-[11:28:47] [TEST] sigma_v=250.0 km/s, alpha=2.5: joint P = 1.115e-13 (baseline 6.459e-14, x1.726)
-[11:28:47] [TEST] sigma_v=300.0 km/s, alpha=1.5: joint P = 8.470e-14 (baseline 6.459e-14, x1.311)
-[11:28:47] [TEST] sigma_v=300.0 km/s, alpha=2.0: joint P = 1.111e-13 (baseline 6.459e-14, x1.719)
-[11:28:47] [TEST] sigma_v=300.0 km/s, alpha=2.5: joint P = 1.456e-13 (baseline 6.459e-14, x2.254)
-[11:28:47] [TEST] sigma_v=400.0 km/s, alpha=1.5: joint P = 1.103e-13 (baseline 6.459e-14, x1.708)
-[11:28:47] [TEST] sigma_v=400.0 km/s, alpha=2.0: joint P = 1.883e-13 (baseline 6.459e-14, x2.916)
-[11:28:47] [TEST] sigma_v=400.0 km/s, alpha=2.5: joint P = 3.214e-13 (baseline 6.459e-14, x4.976)
-[11:28:47] [TEST] Max magnification bias: mu-1 = 38.40% (NGC7319-QSO, theta=9.3 arcsec)
-[11:28:47] [TEST] Joint P with lensing correction: 1.111e-13 vs uncorrected 6.459e-14 (inflation factor 1.719)
-[11:28:47] [SUCCESS] Saved JSON: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/step_26_lens_magnification_budget.json
-[11:28:47] [SUCCESS] Lensing magnification budget complete.
-[11:28:47] [SUCCESS] step_26 completed in 0.0s
+[21:39:03] [PROCESS] Computing gravitational-lensing magnification budget...
+[21:39:03] [SUCCESS] Saved lensing budget: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/data/processed/lens_magnification_budget.csv (36 pair-rows)
+[21:39:03] [TEST] sigma_v=250.0 km/s, alpha=1.5: joint P = 1.356e-31 (baseline 1.112e-31, x1.219)
+[21:39:03] [TEST] sigma_v=250.0 km/s, alpha=2.0: joint P = 1.654e-31 (baseline 1.112e-31, x1.487)
+[21:39:03] [TEST] sigma_v=250.0 km/s, alpha=2.5: joint P = 2.016e-31 (baseline 1.112e-31, x1.813)
+[21:39:03] [TEST] sigma_v=300.0 km/s, alpha=1.5: joint P = 1.493e-31 (baseline 1.112e-31, x1.343)
+[21:39:03] [TEST] sigma_v=300.0 km/s, alpha=2.0: joint P = 2.004e-31 (baseline 1.112e-31, x1.802)
+[21:39:03] [TEST] sigma_v=300.0 km/s, alpha=2.5: joint P = 2.691e-31 (baseline 1.112e-31, x2.420)
+[21:39:03] [TEST] sigma_v=400.0 km/s, alpha=1.5: joint P = 1.981e-31 (baseline 1.112e-31, x1.781)
+[21:39:03] [TEST] sigma_v=400.0 km/s, alpha=2.0: joint P = 3.528e-31 (baseline 1.112e-31, x3.172)
+[21:39:03] [TEST] sigma_v=400.0 km/s, alpha=2.5: joint P = 6.283e-31 (baseline 1.112e-31, x5.649)
+[21:39:03] [TEST] Max magnification bias: mu-1 = 38.40% (NGC7319-QSO, theta=9.3 arcsec)
+[21:39:03] [TEST] Joint P with lensing correction: 2.004e-31 vs uncorrected 1.112e-31 (inflation factor 1.802)
+[21:39:03] [SUCCESS] Saved JSON: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/step_26_lens_magnification_budget.json
+[21:39:03] [SUCCESS] Lensing magnification budget complete.
+[21:39:03] [SUCCESS] step_26 completed in 0.9s
+[21:39:03] [INFO] 
+[21:39:03] [INFO] ================================================================================
+[21:39:03] [INFO]    Pipeline complete: 1 succeeded, 0 failed, 0.9s total
+[21:39:03] [INFO] ================================================================================
+[21:39:03] [INFO] 
+[21:39:03] [SUCCESS] Saved run manifest: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-ARP/results/outputs/pipeline_run_manifest.json

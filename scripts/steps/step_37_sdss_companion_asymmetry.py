@@ -75,6 +75,7 @@ Outputs:
 
 import json
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -246,11 +247,99 @@ class Step37SdssCompanionAsymmetry:
             f"{len(df)} satellites in {df['GroupID'].nunique()} "
             "groups with a rank-1 central.", "INFO")
 
-        from scipy.stats import binomtest, wilcoxon
+        from scipy.stats import binomtest, norm, wilcoxon
         rng = np.random.default_rng(RNG_SEED)
 
+        # ---- issues.md #64: group-aware inference -----------------
+        # Satellites in the same group are differenced against the
+        # same rank-1 central redshift, so rows are NOT independent
+        # Bernoulli trials (69.3% of bound rows are in multi-satellite
+        # groups; sign ICC ~ 0.13). All sign/offset inference below is
+        # therefore computed with a whole-group (cluster) sandwich and
+        # a whole-group bootstrap; the naive independent-row binomial
+        # is retained ONLY as a clearly labelled audit field.
+        def _cluster_sign_inference(sub, label, p0=0.5,
+                                    dvcol="dv_kms"):
+            """Cluster-robust sign and continuous-offset inference.
+
+            Resamples whole groups (GroupID units) rather than rows.
+            Returns None when fewer than 10 non-zero-sign rows exist.
+            """
+            v = sub[dvcol]
+            mask = (v > 0) | (v < 0)
+            d = sub.loc[mask, ["GroupID"]].copy()
+            dv = v.loc[mask].to_numpy(dtype=float)
+            d["y"] = (dv > 0).astype(np.int8)
+            d["dv"] = dv
+            n = len(d)
+            if n < 10:
+                return None
+            grp = d.groupby("GroupID", sort=False).agg(
+                size=("y", "size"), pos=("y", "sum"),
+                sumdv=("dv", "sum"))
+            sizes = grp["size"].to_numpy(dtype=float)
+            pos = grp["pos"].to_numpy(dtype=float)
+            sumdv = grp["sumdv"].to_numpy(dtype=float)
+            n_groups = int(len(grp))
+            k = int(pos.sum())
+            f = float(k / n)
+            # sign sandwich
+            u = pos - f * sizes
+            se = float(np.sqrt(np.sum(u * u)) / n)
+            z_half = (f - 0.5) / se if se > 0 else np.nan
+            z_p0 = (f - p0) / se if se > 0 else np.nan
+            deff = (se / np.sqrt(0.25 / n)) ** 2 \
+                if se > 0 else np.nan
+            # whole-group bootstrap CI (deterministic per-label seed)
+            seed = (RNG_SEED
+                    ^ int(zlib.crc32(label.encode()))) & 0xFFFFFFFF
+            brng = np.random.default_rng(seed)
+            G = len(sizes)
+            boots = np.empty(N_BOOT)
+            done = 0
+            while done < N_BOOT:
+                m = min(250, N_BOOT - done)
+                dr = brng.integers(0, G, (m, G))
+                boots[done:done + m] = \
+                    pos[dr].sum(axis=1) / sizes[dr].sum(axis=1)
+                done += m
+            ci = (float(np.percentile(boots, 2.5)),
+                  float(np.percentile(boots, 97.5)))
+            # continuous-offset sandwich
+            mean_dv = float(dv.mean())
+            u2 = sumdv - mean_dv * sizes
+            se_dv = float(np.sqrt(np.sum(u2 * u2)) / n)
+            z_dv = mean_dv / se_dv if se_dv > 0 else np.nan
+            return {
+                "n_groups": n_groups,
+                "frac_positive_cluster_se": se,
+                "frac_positive_ci95_group_bootstrap": [ci[0], ci[1]],
+                "cluster_z_vs_half": float(z_half)
+                if se > 0 else np.nan,
+                "cluster_p_vs_half": float(2.0 * norm.sf(abs(z_half)))
+                if se > 0 else np.nan,
+                "cluster_z_vs_interloper": float(z_p0)
+                if se > 0 else np.nan,
+                "cluster_p_vs_interloper": float(2.0 * norm.sf(abs(z_p0)))
+                if se > 0 else np.nan,
+                "design_effect": float(deff),
+                "effective_n_independent": int(round(n / deff))
+                if deff > 0 else n,
+                "mean_dv_kms": mean_dv,
+                "mean_dv_cluster_se_kms": se_dv,
+                "mean_dv_cluster_z": float(z_dv)
+                if se_dv > 0 else np.nan,
+                "mean_dv_cluster_p": float(2.0 * norm.sf(abs(z_dv)))
+                if se_dv > 0 else np.nan,
+            }
+
         def _boot_frac(v):
-            """Seeded bootstrap 95% CI on the positive fraction."""
+            """DEPRECATED row-wise bootstrap (issues.md #64).
+
+            Retained only so the naive audit CI can be reproduced;
+            not used for any reported CI. Use the whole-group
+            bootstrap in _cluster_sign_inference instead.
+            """
             n = len(v)
             if n < 10:
                 return (np.nan, np.nan)
@@ -260,25 +349,37 @@ class Step37SdssCompanionAsymmetry:
             return (float(np.percentile(f, 2.5)),
                     float(np.percentile(f, 97.5)))
 
-        def _stats(sub, label, p0=0.5):
-            v = sub["dv_kms"]
+        def _stats(sub, label, p0=0.5, dvcol="dv_kms"):
+            v = sub[dvcol]
             n_pos = int((v > 0).sum())
             n_tot = int(((v > 0) | (v < 0)).sum())
             lo, hi = _boot_frac(v)
-            return {
+            rec = {
                 "cut": label,
                 "n_satellites": n_tot,
                 "n_positive": n_pos,
                 "frac_positive": n_pos / n_tot if n_tot else np.nan,
-                "frac_positive_ci95": [lo, hi],
                 "median_dv_kms": float(v.median()) if n_tot else np.nan,
-                "binomial_p_vs_half": float(
+                # issues.md #64: naive independent-row statistics kept
+                # ONLY as clearly labelled audit fields; invalid under
+                # the clustered design.
+                "frac_positive_ci95_rowwise_naive": [lo, hi],
+                "binomial_p_vs_half_independent_naive": float(
                     binomtest(n_pos, n_tot, 0.5).pvalue)
                 if n_tot else np.nan,
-                "binomial_p_vs_interloper": float(
+                "binomial_p_vs_interloper_independent_naive": float(
                     binomtest(n_pos, n_tot, p0).pvalue)
                 if n_tot else np.nan,
             }
+            cl = _cluster_sign_inference(sub, label, p0, dvcol=dvcol)
+            if cl is not None:
+                rec.update(cl)
+            else:
+                rec.update({
+                    "n_groups": int(sub["GroupID"].nunique()),
+                    "frac_positive_ci95_group_bootstrap": [np.nan, np.nan],
+                })
+            return rec
 
         # ---- empirical selection baseline from the unbound tail ---
         tail = df[np.abs(df["dv_kms"]) > DV_INTERLOPER]
@@ -384,16 +485,44 @@ class Step37SdssCompanionAsymmetry:
             })
 
         # ---- group-richness split ---------------------------------
+        # issues.md #64: report BOTH constructions. The all-offset
+        # version mixes interlopers into the statistic; the bound
+        # version is the same population as the headline and is the
+        # one quoted in the manuscript.
         richness = [
             _stats(df[df["Ngal"] == 2], "pairs Ngal=2", p0),
             _stats(df[df["Ngal"].between(3, 9)], "Ngal 3-9", p0),
             _stats(df[df["Ngal"] >= 10], "Ngal>=10", p0),
         ]
+        for s in richness:
+            s["construction"] = "all_offsets"
+        bound_rich = df[np.abs(df["dv_kms"]) < DV_BOUND]
+        richness_bound = [
+            _stats(bound_rich[bound_rich["Ngal"] == 2],
+                   "pairs Ngal=2 (bound)", p0),
+            _stats(bound_rich[bound_rich["Ngal"].between(3, 9)],
+                   "Ngal 3-9 (bound)", p0),
+            _stats(bound_rich[bound_rich["Ngal"] >= 10],
+                   "Ngal>=10 (bound)", p0),
+        ]
+        for s in richness_bound:
+            s["construction"] = "bound_only"
 
         # ---- per-group mean offset ---------------------------------
-        gmean = df[np.abs(df["dv_kms"]) < DV_BOUND].groupby(
-            "GroupID")["dv_kms"].mean()
+        # issues.md #64: separate the two group counts (with-bound-rows
+        # vs non-zero-sign) and add the exact group-level sign test
+        # beside the Wilcoxon continuous group-unit sensitivity test.
+        from scipy.stats import binomtest as _binomtest_groups
+        bound_groups = df[np.abs(df["dv_kms"]) < DV_BOUND]
+        n_groups_with_bound_rows = int(bound_groups["GroupID"].nunique())
+        gmean = bound_groups.groupby("GroupID")["dv_kms"].mean()
         gmean = gmean[gmean.notna()]
+        gmean_nz = gmean[gmean != 0.0]
+        n_groups_nonzero_sign = int(len(gmean_nz))
+        n_groups_pos = int((gmean_nz > 0).sum())
+        group_sign_p = float(_binomtest_groups(
+            n_groups_pos, n_groups_nonzero_sign, 0.5).pvalue) \
+            if n_groups_nonzero_sign else np.nan
         try:
             p_grp = float(wilcoxon(
                 gmean.to_numpy(), alternative="greater").pvalue)
@@ -401,10 +530,11 @@ class Step37SdssCompanionAsymmetry:
             p_grp = np.nan
 
         # ---- luminosity-weighted reference control -----------------
+        # issues.md #64 item 4: pass the dv_lumw_kms column explicitly
+        # so provenance is unambiguous (no overwritten copy).
         dfw = df[np.abs(df["dv_lumw_kms"]) < DV_BOUND]
-        lumw = _stats(
-            dfw.assign(dv_kms=dfw["dv_lumw_kms"]),
-            "lumw-mean reference, |dV|<500", p0)
+        lumw = _stats(dfw, "lumw-mean reference, |dV|<500", p0,
+                      dvcol="dv_lumw_kms")
 
         # ---- control 4: volume-limited subsamples ------------------
         # M_r completeness limit at each z_max under the SDSS main
@@ -430,7 +560,7 @@ class Step37SdssCompanionAsymmetry:
             print_status(
                 f"vol-limited z<{z_max} M_r<{m_cut}: f_+ = "
                 f"{s['frac_positive']:.4f} (n={s['n_satellites']}), "
-                f"p(0.5)={s['binomial_p_vs_half']:.3g}", "TEST")
+                f"p(0.5)={s['cluster_p_vs_half']:.3g}", "TEST")
 
         # ---- control 5: mock-interloper forward model -------------
         # Shape decomposition of the dV histogram is degenerate, so
@@ -527,8 +657,9 @@ class Step37SdssCompanionAsymmetry:
                 continue
             s = _stats(sub, f"M_r {lo} to {hi}", p0)
             s["M_r_lo"], s["M_r_hi"] = lo, hi
-            s["mean_dv_kms"] = float(sub["dv_kms"].mean())
-            s["mean_dv_se_kms"] = float(
+            # mean_dv_kms + cluster SE set by _stats (issues.md #64);
+            # naive SE kept only as a labelled audit field
+            s["mean_dv_se_kms_rowwise_naive"] = float(
                 sub["dv_kms"].std() / np.sqrt(len(sub)))
             lum_scale.append(s)
         drm_bins = [(0, 1.0), (1.0, 2.0), (2.0, 3.0), (3.0, 20.0)]
@@ -540,8 +671,9 @@ class Step37SdssCompanionAsymmetry:
                 continue
             s = _stats(sub, f"drmag {lo}-{hi}", p0)
             s["drmag_lo"], s["drmag_hi"] = lo, hi
-            s["mean_dv_kms"] = float(sub["dv_kms"].mean())
-            s["mean_dv_se_kms"] = float(
+            # mean_dv_kms + cluster SE set by _stats (issues.md #64);
+            # naive SE kept only as a labelled audit field
+            s["mean_dv_se_kms_rowwise_naive"] = float(
                 sub["dv_kms"].std() / np.sqrt(len(sub)))
             drm_scale.append(s)
         for s in lum_scale:
@@ -556,6 +688,99 @@ class Step37SdssCompanionAsymmetry:
                 f"{s['frac_positive']:.4f}, <dV> = "
                 f"{s['mean_dv_kms']:+.2f} km/s "
                 f"(n={s['n_satellites']})", "TEST")
+
+        # ---- control 6b: cluster-robust contrast trend -------------
+        # issues.md #64 item 7: amplitude scaling is a stated TEP
+        # prediction, so its uncertainty model must be cluster-robust
+        # too. OLS with a whole-group sandwich on the slope, both for
+        # the positive-sign indicator and the continuous offset,
+        # regressed on satellite-minus-central r magnitude.
+        def _cluster_ols(x, y, gid):
+            X = np.column_stack([np.ones_like(x), x])
+            beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+            r = y - X @ beta
+            meat = pd.DataFrame(
+                {"g": gid, "m0": r, "m1": x * r}).groupby("g").sum()
+            M = meat.to_numpy().T @ meat.to_numpy()
+            xtx_inv = np.linalg.inv(X.T @ X)
+            cov = xtx_inv @ M @ xtx_inv
+            se = np.sqrt(np.diag(cov))
+            return beta, se
+
+        contrast_trend = {}
+        ct = bound_all.reset_index(drop=True)
+        ct = ct[(ct["dv_kms"] > 0) | (ct["dv_kms"] < 0)]
+        if len(ct) >= 1000 and ct["drmag"].notna().all():
+            x = ct["drmag"].to_numpy(dtype=float)
+            gid = ct["GroupID"].to_numpy()
+            y_sign = (ct["dv_kms"].to_numpy() > 0).astype(float)
+            y_dv = ct["dv_kms"].to_numpy(dtype=float)
+            b_s, se_s = _cluster_ols(x, y_sign, gid)
+            b_d, se_d = _cluster_ols(x, y_dv, gid)
+            contrast_trend = {
+                "n": int(len(ct)),
+                "sign_slope_per_mag": float(b_s[1]),
+                "sign_slope_cluster_se": float(se_s[1]),
+                "sign_slope_p": float(2.0 * norm.sf(
+                    abs(b_s[1] / se_s[1]))),
+                "dv_slope_kms_per_mag": float(b_d[1]),
+                "dv_slope_cluster_se": float(se_d[1]),
+                "dv_slope_p": float(2.0 * norm.sf(
+                    abs(b_d[1] / se_d[1]))),
+                "note": ("whole-group cluster sandwich on the slope; "
+                         "amplitude scaling is a predeclared TEP "
+                         "prediction, not a post hoc endpoint"),
+            }
+            print_status(
+                f"contrast trend: sign slope {b_s[1]:.5f}/mag "
+                f"(p={contrast_trend['sign_slope_p']:.3g}), "
+                f"dV slope {b_d[1]:+.3f} km/s/mag "
+                f"(p={contrast_trend['dv_slope_p']:.3g})", "TEST")
+
+        # ---- spatial-block sensitivity (issues.md #64 item 11) -----
+        # The whole-group bootstrap handles within-group covariance
+        # but not possible group-to-group covariance on the sky. As a
+        # sensitivity check, aggregate the group influence functions
+        # into RA/Dec blocks at two grid scales and recompute the
+        # sandwich SE at block level. Favourable (SE stays near the
+        # group-level value) but explicitly a diagnostic, not a
+        # release-grade spatial covariance model.
+        spatial_sensitivity = {}
+        sb = df[np.abs(df["dv_kms"]) < DV_BOUND].copy()
+        sb = sb[(sb["dv_kms"] > 0) | (sb["dv_kms"] < 0)]
+        if len(sb) >= 1000 and {"RAJ2000", "DEJ2000"} <= set(sb.columns):
+            sb["y"] = (sb["dv_kms"] > 0).astype(np.int8)
+            grp = sb.groupby("GroupID", sort=False).agg(
+                size=("y", "size"), pos=("y", "sum"),
+                ra=("RAJ2000", "first"), de=("DEJ2000", "first"))
+            n_sb = int(grp["size"].sum())
+            f_sb = float(grp["pos"].sum() / n_sb)
+            grp["u"] = grp["pos"] - f_sb * grp["size"]
+            for scale in (10.0, 20.0):
+                bkey = (np.floor(grp["ra"] / scale).astype(int)
+                        * 10000
+                        + np.floor(grp["de"] / scale).astype(int))
+                bsum = grp.groupby(bkey)["u"].sum()
+                se_block = float(np.sqrt(np.sum(bsum ** 2)) / n_sb)
+                n_blocks = int(len(bsum))
+                z_block = (f_sb - 0.5) / se_block
+                spatial_sensitivity[f"block_{int(scale)}deg"] = {
+                    "n_blocks": n_blocks,
+                    "block_sandwich_se": se_block,
+                    "block_z_vs_half": float(z_block),
+                    "block_p_vs_half": float(
+                        2.0 * norm.sf(abs(z_block))),
+                    "group_sandwich_se_reference": float(
+                        stats[1]["frac_positive_cluster_se"]),
+                }
+            print_status(
+                f"spatial-block sensitivity: SE "
+                f"{spatial_sensitivity['block_10deg']['block_sandwich_se']:.6f} "
+                f"(10 deg, {spatial_sensitivity['block_10deg']['n_blocks']} blocks), "
+                f"{spatial_sensitivity['block_20deg']['block_sandwich_se']:.6f} "
+                f"(20 deg, {spatial_sensitivity['block_20deg']['n_blocks']} blocks) "
+                f"vs group sandwich {stats[1]['frac_positive_cluster_se']:.6f}",
+                "TEST")
 
         # ---- control 7: spectroscopic redshift-bias channel -------
         # The remaining systematic: satellite spectra are fainter
@@ -715,7 +940,7 @@ class Step37SdssCompanionAsymmetry:
                 f"spec-bias clean subsample: f_+ = "
                 f"{cs['frac_positive']:.4f} "
                 f"(n={cs['n_satellites']}, "
-                f"p={cs['binomial_p_vs_half']:.3g})", "TEST")
+                f"p={cs['cluster_p_vs_half']:.3g})", "TEST")
             for s in spec_ctrl["f_plus_vs_drmag_fine"]:
                 print_status(
                     f"spec-bias {s['cut']}: f_+ = "
@@ -880,8 +1105,10 @@ class Step37SdssCompanionAsymmetry:
             # channel is closed
             def _amp(bins_df, label, lo, hi):
                 s = _stats(bins_df, label, p0)
-                s["mean_dv_kms"] = float(bins_df["dv_kms"].mean())
-                s["mean_dv_se_kms"] = float(
+                # mean_dv_kms + cluster SE already set by _stats
+                # (issues.md #64); retain the naive SE only as a
+                # labelled audit field.
+                s["mean_dv_se_kms_rowwise_naive"] = float(
                     bins_df["dv_kms"].std()
                     / np.sqrt(len(bins_df)))
                 s["M_r_lo"], s["M_r_hi"] = lo, hi
@@ -932,9 +1159,10 @@ class Step37SdssCompanionAsymmetry:
         for s in stats + bands + rproj + richness:
             print_status(
                 f"{s['cut']}: f_+ = {s['frac_positive']:.4f} "
-                f"(n={s['n_satellites']}), p(0.5)="
-                f"{s['binomial_p_vs_half']:.3g}, p(interloper)="
-                f"{s['binomial_p_vs_interloper']:.3g}", "TEST")
+                f"(n={s['n_satellites']}, G={s['n_groups']}), "
+                f"cluster p(0.5)={s['cluster_p_vs_half']:.3g}, "
+                f"p(interloper)={s['cluster_p_vs_interloper']:.3g}",
+                "TEST")
         for m in mag_ctrl:
             print_status(
                 f"dust ctrl |dV| {m['dv_band_kms'][0]}-"
@@ -968,6 +1196,7 @@ class Step37SdssCompanionAsymmetry:
             "rproj_binned_r200": rproj200,
             "dust_magnitude_control": mag_ctrl,
             "richness_split": richness,
+            "richness_split_bound": richness_bound,
             "lumw_reference_control": lumw,
             "volume_limited_control": vol_lim,
             "mock_interloper_forward_model": interloper_models,
@@ -976,12 +1205,25 @@ class Step37SdssCompanionAsymmetry:
                 "by_satellite_M_r": lum_scale,
                 "by_satellite_minus_central_rmag": drm_scale,
             },
+            "contrast_trend_cluster_robust": contrast_trend,
+            "spatial_block_sensitivity": spatial_sensitivity,
             "per_group_bound": {
-                "n_groups": int(len(gmean)),
+                "n_groups_with_bound_rows": n_groups_with_bound_rows,
+                "n_groups_nonzero_sign": n_groups_nonzero_sign,
+                "n_groups_mean_dv_positive": n_groups_pos,
+                "group_sign_p_vs_half": group_sign_p,
                 "frac_groups_mean_dv_positive": float(
                     (gmean > 0).mean()),
                 "wilcoxon_p_positive": p_grp,
             },
+            "inference_model": (
+                "issues.md #64: all sign and continuous-offset "
+                "inference is cluster-robust (whole-group sandwich + "
+                "whole-group bootstrap over GroupID units); the "
+                "independent-row binomial fields are retained only as "
+                "*_independent_naive audit fields and are invalid "
+                "under the clustered design."
+            ),
             "method": (
                 "FoF group membership is blind to the hypothesis. "
                 "The sign asymmetry of satellite velocity offsets is "
@@ -1019,9 +1261,9 @@ class Step37SdssCompanionAsymmetry:
             # panel 1: f_+ vs |dV| band
             los = [b["cut"] for b in bands]
             fs = [b["frac_positive"] for b in bands]
-            e_lo = [b["frac_positive"] - b["frac_positive_ci95"][0]
+            e_lo = [b["frac_positive"] - b["frac_positive_ci95_group_bootstrap"][0]
                     for b in bands]
-            e_hi = [b["frac_positive_ci95"][1] - b["frac_positive"]
+            e_hi = [b["frac_positive_ci95_group_bootstrap"][1] - b["frac_positive"]
                     for b in bands]
             xs = np.arange(len(los))
             ax1.errorbar(xs, fs, yerr=[e_lo, e_hi], fmt="o",
@@ -1039,9 +1281,9 @@ class Step37SdssCompanionAsymmetry:
             # panel 2: f_+ vs R/R200
             xs2 = [0.5 * (r["r200_lo"] + r["r200_hi"]) for r in rproj200]
             fs2 = [r["frac_positive"] for r in rproj200]
-            el2 = [r["frac_positive"] - r["frac_positive_ci95"][0]
+            el2 = [r["frac_positive"] - r["frac_positive_ci95_group_bootstrap"][0]
                    for r in rproj200]
-            eh2 = [r["frac_positive_ci95"][1] - r["frac_positive"]
+            eh2 = [r["frac_positive_ci95_group_bootstrap"][1] - r["frac_positive"]
                    for r in rproj200]
             ax2.errorbar(xs2, fs2, yerr=[el2, eh2], fmt="s-",
                          ms=5, color="#241a33", capsize=3)
