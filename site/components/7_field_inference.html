@@ -1,348 +1,348 @@
 <h2>6. Results III: Field-Gradient Inference</h2>
 
 <div class="key-finding">
-    <h4>The Transect Refutes a Single Shared Transition, and the Nested-Well Width Is Bounded</h4>
-    <p>
-        The measured four-point redshift transect of the
-        NGC&nbsp;7603 filament is non-monotonic: under the conditional pair ratio $A_{\rm pair}(x) = (1+z_G)/(1+z(x))$, the interior
-        emission knots require deeper field factors
-        ($A_{\rm pair} = 0.74$ and $0.83$ at the archive-measured
-        positions $x = 0.55$ and $x = 0.91$) than the companion
-        endpoint ($A_{\rm pair} = 0.97$). No monotonic
-        interpolating family can represent a single shared bridge transition&mdash;the
-        exponential, tanh, and Yukawa fits return
-        $\chi^2/{\rm dof} \sim 3 \times 10^{4}$&mdash;so a distributed
-        shared field gradient across the filament is refuted outright. Within a co-distant parameterization, only a nested-wells
-        profile&mdash;in which each compact object carries an isolated
-        Lorentzian depression on a flat ambient baseline&mdash;can
-        interpolate all four points ($d_1 = 0.300$, $d_2 = 0.187$,
-        $d_Q = 0.020$, shared width bounded above at
-        $w &lt; 0.033$ of the transect length or $&lt; 1.2$ kpc at 95% credibility, while the diffuse filament continuum returns $z = 0.030$ at ambient host depth). Localizing any hypothetical field offset to compact emitter cores ($&lt; 1.2$ kpc) directly triggers Paper&nbsp;0's two-branch screening ceiling: because non-horizon line-emitting regions cannot sustain $\Delta u &gt; 6.37\times 10^{-5}$ under the frozen two-branch flux law, the required knot depths $d_1 = 0.300$ and $d_2 = 0.187$ exceed the action bound by more than three orders of magnitude.
-    </p>
+ <h4>The Transect Refutes a Single Shared Transition, and the Nested-Well Width Is Bounded</h4>
+ <p>
+ The measured four-point redshift transect of the
+ NGC&nbsp;7603 filament is non-monotonic: under the conditional pair ratio $A_{\rm pair}(x) = (1+z_G)/(1+z(x))$, the interior
+ emission knots require deeper field factors
+ ($A_{\rm pair} = 0.74$ and $0.83$ at the archive-measured
+ positions $x = 0.55$ and $x = 0.91$) than the companion
+ endpoint ($A_{\rm pair} = 0.97$). No monotonic
+ interpolating family can represent a single shared bridge transition&mdash;the
+ exponential, tanh, and Yukawa fits return
+ $\chi^2/{\rm dof} \sim 3 \times 10^{4}$&mdash;so a distributed
+ shared field gradient across the filament is refuted outright. Within a co-distant parameterization, only a nested-wells
+ profile&mdash;in which each compact object carries an isolated
+ Lorentzian depression on a flat ambient baseline&mdash;can
+ interpolate all four points ($d_1 = 0.300$, $d_2 = 0.187$,
+ $d_Q = 0.020$, shared width bounded above at
+ $w &lt; 0.033$ of the transect length or $&lt; 1.2$ kpc at 95% credibility, while the diffuse filament continuum returns $z = 0.030$ at ambient host depth). Localizing any hypothetical field offset to compact emitter cores ($&lt; 1.2$ kpc) directly triggers Paper&nbsp;0's two-branch screening ceiling: because non-horizon line-emitting regions cannot sustain $\Delta u &gt; 6.37\times 10^{-5}$ under the frozen two-branch flux law, the required knot depths $d_1 = 0.300$ and $d_2 = 0.187$ exceed the action bound by more than three orders of magnitude.
+ </p>
 </div>
 
 <h3>6.1 The Four-Point Transect</h3>
 
 <p>
-    The NGC&nbsp;7603 system is the only Arp structure carrying
-    measured interior redshifts: the host nucleus
-    ($z = 0.0295$), two emission knots embedded in the luminous
-    filament ($z = 0.391$ and $z = 0.243$; L&oacute;pez-Corredoira
-    &amp; Guti&eacute;rrez 2002), and the companion NGC&nbsp;7603B
-    ($z = 0.0565$). The original authors calculated the mathematical
-    probability of two unrelated background objects perfectly threading
-    the exact corridor of this foreground filament at less than
-    $8 \times 10^{-10}$. Both knots resolve to archive positions in
-    Simbad (the [LG2002] emission-line objects), so their transect
-    coordinates are measured&mdash;projected onto the resolved
-    host&ndash;companion axis at $x = 0.55$ and $x = 0.91$&mdash;rather
-    than assumed. Converting each redshift to an intrinsic
-    conformal factor relative to the host produces the transect of
-    Table&nbsp;6.
+ The NGC&nbsp;7603 system is the only Arp structure carrying
+ measured interior redshifts: the host nucleus
+ ($z = 0.0295$), two emission knots embedded in the luminous
+ filament ($z = 0.391$ and $z = 0.243$; L&oacute;pez-Corredoira
+ &amp; Guti&eacute;rrez 2002), and the companion NGC&nbsp;7603B
+ ($z = 0.0565$). The original authors calculated the mathematical
+ probability of two unrelated background objects perfectly threading
+ the exact corridor of this foreground filament at less than
+ $8 \times 10^{-10}$. Both knots resolve to archive positions in
+ Simbad (the [LG2002] emission-line objects), so their transect
+ coordinates are measured&mdash;projected onto the resolved
+ host&ndash;companion axis at $x = 0.55$ and $x = 0.91$&mdash;rather
+ than assumed. Converting each redshift to an intrinsic
+ conformal factor relative to the host produces the transect of
+ Table&nbsp;6.
 </p>
 
 <table>
-    <caption>Table 6. The NGC 7603 filament redshift transect.</caption>
-    <tr>
-        <th>$x$</th>
-        <th>Object</th>
-        <th>$z$</th>
-        <th>$A_{\rm int}(x) = (1+z_G)/(1+z)$</th>
-        <th>$\Delta\phi = -\ln A_{\rm int}$</th>
-    </tr>
-    <tr><td>0</td><td>NGC 7603 nucleus</td><td>0.0295</td><td>1.000</td><td>0.000</td></tr>
-    <tr><td>$0\!-\!1$</td><td>filament continuum (absorption)</td><td>0.030</td><td>0.9995</td><td>0.000</td></tr>
-    <tr><td>0.55</td><td>filament knot [LG2002] 3</td><td>0.391</td><td>0.740</td><td>0.301</td></tr>
-    <tr><td>0.91</td><td>filament knot [LG2002] 2</td><td>0.243</td><td>0.828</td><td>0.188</td></tr>
-    <tr><td>1</td><td>NGC 7603B</td><td>0.0565</td><td>0.974</td><td>0.026</td></tr>
+ <caption>Table 6. The NGC 7603 filament redshift transect.</caption>
+ <tr>
+ <th>$x$</th>
+ <th>Object</th>
+ <th>$z$</th>
+ <th>$A_{\rm int}(x) = (1+z_G)/(1+z)$</th>
+ <th>$\Delta\phi = -\ln A_{\rm int}$</th>
+ </tr>
+ <tr><td>0</td><td>NGC 7603 nucleus</td><td>0.0295</td><td>1.000</td><td>0.000</td></tr>
+ <tr><td>$0\!-\!1$</td><td>filament continuum (absorption)</td><td>0.030</td><td>0.9995</td><td>0.000</td></tr>
+ <tr><td>0.55</td><td>filament knot [LG2002] 3</td><td>0.391</td><td>0.740</td><td>0.301</td></tr>
+ <tr><td>0.91</td><td>filament knot [LG2002] 2</td><td>0.243</td><td>0.828</td><td>0.188</td></tr>
+ <tr><td>1</td><td>NGC 7603B</td><td>0.0565</td><td>0.974</td><td>0.026</td></tr>
 </table>
 
 <p>
-    A fifth datum is the sharpest single measurement in the
-    system: the extended absorption spectrum of the filament
-    itself
-    returns $z = 0.030 \pm 0.001$&mdash;the connecting material
-    shares the host's clock rate. Under the co-distant ansatz, the compact emission-line
-    objects embedded within it would carry their own deeper wells,
-    instantiating a nested-well topology: a diffuse structure at
-    ambient clock rate threaded by compact wells, rather than a set of
-    unrelated objects strung along a line of sight. The knot
-    ordering also decreases outward ($0.391$ at $x = 0.55$, then
-    $0.243$ at $x = 0.91$, then $0.057$ at the companion)&mdash;the
-    same outward-shallowing sequence Arp's ejection-age ordering
-    would predict, expressed here as wells that relax toward the
-    ambient field level with distance from the host.
+ A fifth datum is the sharpest single measurement in the
+ system: the extended absorption spectrum of the filament
+ itself
+ returns $z = 0.030 \pm 0.001$&mdash;the connecting material
+ shares the host's clock rate. Under the co-distant ansatz, the compact emission-line
+ objects embedded within it would carry their own deeper wells,
+ instantiating a nested-well topology: a diffuse structure at
+ ambient clock rate threaded by compact wells, rather than a set of
+ unrelated objects strung along a line of sight. The knot
+ ordering also decreases outward ($0.391$ at $x = 0.55$, then
+ $0.243$ at $x = 0.91$, then $0.057$ at the companion)&mdash;the
+ same outward-shallowing sequence Arp's ejection-age ordering
+ would predict, expressed here as wells that relax toward the
+ ambient field level with distance from the host.
 </p>
 
 <p>
-    The transect is the measurement that discriminates between
-    the two hypotheses at the level of field structure. Under the
-    chance-superposition reading the two knots are unrelated
-    background objects, and nothing requires their redshifts to
-    correlate with position along the filament. Under the co-distant ansatz they would represent
-    material inside a shared field transition, and their intrinsic
-    factors would lie on a continuous profile of the local
-    proper-time landscape.
+ The transect is the measurement that discriminates between
+ the two hypotheses at the level of field structure. Under the
+ chance-superposition reading the two knots are unrelated
+ background objects, and nothing requires their redshifts to
+ correlate with position along the filament. Under the co-distant ansatz they would represent
+ material inside a shared field transition, and their intrinsic
+ factors would lie on a continuous profile of the local
+ proper-time landscape.
 </p>
 
 <h3>6.2 The Failure of Monotonic Interpolation</h3>
 
 <p>
-    The first result is a null of an informative kind. The three
-    monotonic profile families of Section&nbsp;2.3&mdash;exponential,
-    tanh, and Yukawa&mdash;each impose a single transition
-    climbing from $A_{\rm int} = 1$ at the host to
-    $A_{\rm int}(Q)$ at the companion. Fitted to the transect by
-    least squares on the interior shape parameter, none can pass
-    through the measured points: the knots demand field values
-    <em>deeper</em> than the endpoint, and every monotonic family
-    returns $\chi^2/{\rm dof}$ in the range
-    $2.9 \times 10^{4}$&ndash;$4.4 \times 10^{4}$. The data are
-    not noisy around a monotone; the monotone does not exist.
-    The transition of the NGC&nbsp;7603 filament is genuinely
-    non-monotonic.
+ The first result is a null of an informative kind. The three
+ monotonic profile families of Section&nbsp;2.3&mdash;exponential,
+ tanh, and Yukawa&mdash;each impose a single transition
+ climbing from $A_{\rm int} = 1$ at the host to
+ $A_{\rm int}(Q)$ at the companion. Fitted to the transect by
+ least squares on the interior shape parameter, none can pass
+ through the measured points: the knots demand field values
+ <em>deeper</em> than the endpoint, and every monotonic family
+ returns $\chi^2/{\rm dof}$ in the range
+ $2.9 \times 10^{4}$&ndash;$4.4 \times 10^{4}$. The data are
+ not noisy around a monotone; the monotone does not exist.
+ The transition of the NGC&nbsp;7603 filament is genuinely
+ non-monotonic.
 </p>
 
 <h3>6.3 The Nested-Wells Resolution</h3>
 
 <p>
-    The correct field geometry is the nested-wells profile:
-    each compact object along the structure contributes its own
-    local temporal well to the shared pair field,
+ The correct field geometry is the nested-wells profile:
+ each compact object along the structure contributes its own
+ local temporal well to the shared pair field,
 </p>
 
 <div class="equation">
-    \begin{equation}A_{\rm int}(x) = e^{-\phi(x)} , \qquad
-    \phi(x) = \sum_i \frac{d_i}{1 + \left(\frac{x - x_i}{w}\right)^2} ,\end{equation}
+ \begin{equation}A_{\rm int}(x) = e^{-\phi(x)} , \qquad
+ \phi(x) = \sum_i \frac{d_i}{1 + \left(\frac{x - x_i}{w}\right)^2} ,\end{equation}
 </div>
 
 <p>
-    with one Lorentzian well per measured object (centres
-    $x_i = 0.55,\ 0.91,\ 1$ from the archive-resolved knot and
-    companion positions)
-    and a shared width $w$. This is not a convenience introduced
-    to fit the data; it is what the clock-rate hierarchy of the
-    framework requires. The ambient pair field is a property of
-    the structure, and each compact emitter&mdash;knot or
-    companion&mdash;raises $\phi$ further inside its own
-    gravitational well. The observed factor is the product of
-    the shared transition and the object's local depth,
-    $A_{\rm obs}(x) = A_{\rm shared}(x)\,e^{-\phi_i(x)}$: a knot
-    embedded in
-    the filament can sit deeper in the total field than the
-    companion endpoint precisely because it is itself compact.
+ with one Lorentzian well per measured object (centres
+ $x_i = 0.55,\ 0.91,\ 1$ from the archive-resolved knot and
+ companion positions)
+ and a shared width $w$. This is not a convenience introduced
+ to fit the data; it is what the clock-rate hierarchy of the
+ framework requires. The ambient pair field is a property of
+ the structure, and each compact emitter&mdash;knot or
+ companion&mdash;raises $\phi$ further inside its own
+ gravitational well. The observed factor is the product of
+ the shared transition and the object's local depth,
+ $A_{\rm obs}(x) = A_{\rm shared}(x)\,e^{-\phi_i(x)}$: a knot
+ embedded in
+ the filament can sit deeper in the total field than the
+ companion endpoint precisely because it is itself compact.
 </p>
 
 <p>
-    Fitted to the four-point transect, the nested-wells profile
-    passes through all four measured points ($\chi^2 = 0.13$ at
-    the posterior median) where every monotonic family fails by
-    four orders of magnitude. MCMC sampling (32 walkers,
-    8,000 steps, 2,000 burn-in, flat priors on
-    $d_i \in [0, 2]$ and $w \in [0.002, 1]$, Gaussian likelihood in
-    the measured $A_{\rm int}$ values) yields the well-depth
-    posteriors of Table&nbsp;7. Because the transect contains no
-    inter-knot points, the data constrain the shared width only
-    from above&mdash;through the requirement that adjacent wells
-    do not leak into one another's measured depths&mdash;so the
-    posterior for $w$ is one-sided and reported as an upper
-    limit.
+ Fitted to the four-point transect, the nested-wells profile
+ passes through all four measured points ($\chi^2 = 0.13$ at
+ the posterior median) where every monotonic family fails by
+ four orders of magnitude. MCMC sampling (32 walkers,
+ 8,000 steps, 2,000 burn-in, flat priors on
+ $d_i \in [0, 2]$ and $w \in [0.002, 1]$, Gaussian likelihood in
+ the measured $A_{\rm int}$ values) yields the well-depth
+ posteriors of Table&nbsp;7. Because the transect contains no
+ inter-knot points, the data constrain the shared width only
+ from above&mdash;through the requirement that adjacent wells
+ do not leak into one another's measured depths&mdash;so the
+ posterior for $w$ is one-sided and reported as an upper
+ limit.
 </p>
 
 <p>
-    The saturation objection must be answered precisely. With
-    four parameters on four points the depths are determined by
-    the data they fit&mdash;they restate the per-object
-    $\Delta\phi$ values rather than recover them&mdash;and the
-    same interpolation would succeed on any interior redshift
-    assignment, including a chance superposition. The
-    information the transect adds is therefore not carried by
-    the depths at all but by the three constraints the data
-    impose on the residual structure: the shared width is
-    bounded below $3.3\%$ of the transect (prior-to-posterior
-    compression factor $31$, $3.4$ nats), confining each
-    depression to its own emitter rather than permitting a
-    distributed gradient; the wells are centred on the detected
-    filament corridor at the archive-resolved knot positions,
-    which a superposition is not required to arrange; and the
-    diffuse continuum sits at ambient depth between them. A
-    wide, smooth monotonic field is ruled out by the measured
-    depths, not assumed away&mdash;that is the content the
-    comparison genuinely carries.
-</p>
-
-<table>
-    <caption>Table 7. MCMC posterior for the nested-wells profile of the NGC 7603 filament.</caption>
-    <tr>
-        <th>Parameter</th>
-        <th>Meaning</th>
-        <th>Median</th>
-        <th>16&ndash;84%</th>
-    </tr>
-    <tr><td>$d_1$</td><td>knot [LG2002] 3 well depth ($\phi$ units; $x = 0.55$)</td><td>0.300</td><td>0.299&ndash;0.302</td></tr>
-    <tr><td>$d_2$</td><td>knot [LG2002] 2 well depth ($\phi$ units; $x = 0.91$)</td><td>0.187</td><td>0.186&ndash;0.189</td></tr>
-    <tr><td>$d_Q$</td><td>companion well depth ($\phi$ units)</td><td>0.020</td><td>0.011&ndash;0.025</td></tr>
-    <tr><td>$w$</td><td>shared Lorentzian width (transect units)</td><td>$&lt; 0.033$</td><td>(95% upper limit)</td></tr>
-</table>
-
-<p>
-    Three features of the posterior carry physical weight.
-    First, the well depths are individually interpretable: each
-    $d_i$ is the scalar-field offset of that object's local well
-    relative to the shared pair field, and the knot depths restate
-    the per-object offsets tabulated from the same measured redshifts, $\Delta\phi = -\ln A_{\rm int}$
-    ($0.301$ and $0.188$ respectively)&mdash;a saturated fit returns the
-    data it is given, so the equality is a consistency identity rather than
-    an independent recovery&mdash;and are insensitive to $w$ throughout the allowed
-    range. The companion depth $d_Q = 0.020$ sits slightly below
-    its own $\Delta\phi = 0.026$ because the Lorentzian tail of
-    the adjacent knot well ($x = 0.91$, only $5$ arcsec away along
-    the axis) contributes the difference&mdash;the measured depth
-    at the companion position is shared between the two wells,
-    which is precisely the nested-wells physics the model
-    encodes.
-</p>
-
-<p>
-    Second, the wells are compact: the shared width is
-    bounded at $w &lt; 0.033$ of the transect length at 95%
-    credibility&mdash;about $1.9$ arcsec, a projected
-    $1.2$ kpc&mdash;confining each depression to the immediate
-    vicinity of its object, the spatial signature of a
-    microscopic temporal well rather than a distributed
-    gradient.
-</p>
-
-<p>
-    Third, the four-parameter family interpolates the
-    four measured points exactly (residual RMS $\ll 1\sigma$):
-    with no residual degrees of freedom the transect exhausts
-    its informativeness in the depths, so the family's adequacy
-    is a consistency statement&mdash;the nested profile is the
-    parameterisation the measured structure requires&mdash;rather
-    than a goodness-of-fit measurement. What Section&nbsp;6.2
-    adds is the genuine discriminant: every monotonic alternative
-    fails by four orders of magnitude in $\chi^2$.
-</p>
-
-<p>
-    The adequacy question is then posed in the form that
-    carries the complexity penalty automatically: Bayesian
-    model comparison by nested sampling (dynesty, 500 live
-    points, run to $\Delta\ln Z &lt; 0.05$) under the same
-    Gaussian likelihood in the measured $A_{\rm int}$ values.
-    Table&nbsp;8 lists the marginal likelihoods of the
-    candidate families on the four-point transect.
-    The comparison's discriminating content is narrower than
-    the headline margin suggests, and both should be reported.
-    The nested-well geometries sit $\Delta\ln Z \approx 10,833$
-    above the best monotonic families (exponential and tanh,
-    $\ln Z \approx -10,830$) and $\approx 1,106$ nats above
-    a single Lorentzian well&mdash;margins the Occam factor
-    leaves intact because the evidence already integrates out
-    the parameter volume. The margin's size, however, largely
-    prices a foreknown property of the point set: a monotone
-    cannot pass through a non-monotone transect, so the
-    exponential penalty on the monotonic families encodes the
-    measured ordering rather than discovering the wells. The
-    load-bearing evidence for the well structure is the
-    conjunction the ordering does not supply&mdash;the knots
-    sit on the detected filament corridor, the diffuse
-    continuum returns ambient depth between them, and the
-    shared width is confined to object scale. Within the nested family the
-    ordering is honest: the three-well model is marginally
-    disfavoured relative to the two-well fit
-    ($\Delta\ln Z = -1.5$), so the transect requires the
-    interior knot wells but does not yet compel a resolved
-    companion depression. Anchoring the shared width to the
-    measured knot compactness&mdash;LS-DR10 half-widths of
-    $0.65''$, a PSF-limited upper bound applied as a
-    truncated-normal prior $w = 0.011 \pm 0.006$&mdash;returns
-    the largest evidence of the family ($\ln Z = +4.7$):
-    the imaging-anchored prior is preferred over both flat
-    and log-uniform widths, tying the field geometry to the
-    luminous-matter distribution it is proposed to follow.
-    The absolute Bayes factors are inflated by the small
-    adopted measurement errors; what the comparison establishes is that
-    the transect rules out monotonic transitions decisively, and the
-    nested-well depths are a parameterisation whose predictive version
-    requires the depths to follow from an independent observable.
+ The saturation objection must be answered precisely. With
+ four parameters on four points the depths are determined by
+ the data they fit&mdash;they restate the per-object
+ $\Delta\phi$ values rather than recover them&mdash;and the
+ same interpolation would succeed on any interior redshift
+ assignment, including a chance superposition. The
+ information the transect adds is therefore not carried by
+ the depths at all but by the three constraints the data
+ impose on the residual structure: the shared width is
+ bounded below $3.3\%$ of the transect (prior-to-posterior
+ compression factor $31$, $3.4$ nats), confining each
+ depression to its own emitter rather than permitting a
+ distributed gradient; the wells are centred on the detected
+ filament corridor at the archive-resolved knot positions,
+ which a superposition is not required to arrange; and the
+ diffuse continuum sits at ambient depth between them. A
+ wide, smooth monotonic field is ruled out by the measured
+ depths, not assumed away&mdash;that is the content the
+ comparison genuinely carries.
 </p>
 
 <table>
-    <caption>Table 8. Bayesian evidence for the NGC 7603 transect profile families (dynesty nested sampling, 500 live points). $\Delta\ln Z$ is measured against the best monotonic family (exponential, $\ln Z = -10,829.5$). The imaging-anchored variant applies the measured PSF-limited knot half-widths as a truncated-normal prior on $w$.</caption>
-    <tr>
-        <th>Family</th>
-        <th>$k$</th>
-        <th>$\ln Z$</th>
-        <th>$\Delta\ln Z$ vs best monotonic</th>
-    </tr>
-    <tr><td>constant $A_{\rm int} = 1$ (null)</td><td>0</td><td>$-55,898$</td><td>$-45,068$</td></tr>
-    <tr><td>linear</td><td>1</td><td>$-22,934$</td><td>$-12,104$</td></tr>
-    <tr><td>Yukawa monotonic</td><td>2</td><td>$-48,189$</td><td>$-37,360$</td></tr>
-    <tr><td>exponential monotonic</td><td>2</td><td>$-10,830$</td><td>$0$ (reference)</td></tr>
-    <tr><td>tanh step</td><td>3</td><td>$-10,830$</td><td>$-0.1$</td></tr>
-    <tr><td>single Lorentzian well</td><td>3</td><td>$-1,102$</td><td>$+9,727$</td></tr>
-    <tr><td>two nested wells</td><td>3</td><td>$+5.0$</td><td>$+10,835$</td></tr>
-    <tr><td>three nested wells, flat $w$</td><td>4</td><td>$+1.1$</td><td>$+10,831$</td></tr>
-    <tr><td>three nested wells, log-uniform $w$</td><td>4</td><td>$+3.5$</td><td>$+10,833$</td></tr>
-    <tr><td>three nested wells, imaging prior on $w$</td><td>4</td><td>$+4.7$</td><td>$+10,834$</td></tr>
+ <caption>Table 7. MCMC posterior for the nested-wells profile of the NGC 7603 filament.</caption>
+ <tr>
+ <th>Parameter</th>
+ <th>Meaning</th>
+ <th>Median</th>
+ <th>16&ndash;84%</th>
+ </tr>
+ <tr><td>$d_1$</td><td>knot [LG2002] 3 well depth ($\phi$ units; $x = 0.55$)</td><td>0.300</td><td>0.299&ndash;0.302</td></tr>
+ <tr><td>$d_2$</td><td>knot [LG2002] 2 well depth ($\phi$ units; $x = 0.91$)</td><td>0.187</td><td>0.186&ndash;0.189</td></tr>
+ <tr><td>$d_Q$</td><td>companion well depth ($\phi$ units)</td><td>0.020</td><td>0.011&ndash;0.025</td></tr>
+ <tr><td>$w$</td><td>shared Lorentzian width (transect units)</td><td>$&lt; 0.033$</td><td>(95% upper limit)</td></tr>
 </table>
 
 <p>
-    Confronting the fitted nested-well parameters with Paper&nbsp;0's frozen action completes the transect test. By proving that the diffuse filament continuum sits at the ambient host redshift ($z = 0.030$, $\Delta\phi \simeq 0$) and confining any hypothetical redshift gradient to isolated compact cores of projected width $w &lt; 1.2$ kpc, the transect eliminates any extended low-acceleration bridge gradient where two-branch screening could remain unscreened. Inside compact emitting cores, however, the internal acceleration enters the deep high-gradient regime ($q = g_b/g_t \gg 1$, $y_{\rm tb} \simeq q^{-2/3}$), where Paper&nbsp;0's two-branch flux law restricts non-horizon line-emitting gas to $\Delta u \le 6.37\times 10^{-5}$ ($c\Delta z_{\rm int} \le 19.1\ {\rm km\,s^{-1}}$). The required knot depths ($d_1 = 0.300$, $d_2 = 0.187$) and companion depth ($d_Q = 0.020$) exceed that action ceiling by factors of $3\times 10^2$ to $4.7\times 10^3$. Thus, while the nested-wells geometry is the unique mathematical parameterization capable of interpolating the non-monotonic four-point transect, Paper&nbsp;0's zero-parameter screening law forbids static non-horizon emitters from sourcing $\Delta u \sim 0.02$&ndash;$0.30$, favoring background emission-line galaxies superposed on the real foreground $z = 0.030$ tidal filament pending resolved integral-field gas kinematics.
+ Three features of the posterior carry physical weight.
+ First, the well depths are individually interpretable: each
+ $d_i$ is the scalar-field offset of that object's local well
+ relative to the shared pair field, and the knot depths restate
+ the per-object offsets tabulated from the same measured redshifts, $\Delta\phi = -\ln A_{\rm int}$
+ ($0.301$ and $0.188$ respectively)&mdash;a saturated fit returns the
+ data it is given, so the equality is a consistency identity rather than
+ an independent recovery&mdash;and are insensitive to $w$ throughout the allowed
+ range. The companion depth $d_Q = 0.020$ sits slightly below
+ its own $\Delta\phi = 0.026$ because the Lorentzian tail of
+ the adjacent knot well ($x = 0.91$, only $5$ arcsec away along
+ the axis) contributes the difference&mdash;the measured depth
+ at the companion position is shared between the two wells,
+ which is precisely the nested-wells physics the model
+ encodes.
+</p>
+
+<p>
+ Second, the wells are compact: the shared width is
+ bounded at $w &lt; 0.033$ of the transect length at 95%
+ credibility&mdash;about $1.9$ arcsec, a projected
+ $1.2$ kpc&mdash;confining each depression to the immediate
+ vicinity of its object, the spatial signature of a
+ microscopic temporal well rather than a distributed
+ gradient.
+</p>
+
+<p>
+ Third, the four-parameter family interpolates the
+ four measured points exactly (residual RMS $\ll 1\sigma$):
+ with no residual degrees of freedom the transect exhausts
+ its informativeness in the depths, so the family's adequacy
+ is a consistency statement&mdash;the nested profile is the
+ parameterisation the measured structure requires&mdash;rather
+ than a goodness-of-fit measurement. What Section&nbsp;6.2
+ adds is the genuine discriminant: every monotonic alternative
+ fails by four orders of magnitude in $\chi^2$.
+</p>
+
+<p>
+ The adequacy question is then posed in the form that
+ carries the complexity penalty automatically: Bayesian
+ model comparison by nested sampling (dynesty, 500 live
+ points, run to $\Delta\ln Z &lt; 0.05$) under the same
+ Gaussian likelihood in the measured $A_{\rm int}$ values.
+ Table&nbsp;8 lists the marginal likelihoods of the
+ candidate families on the four-point transect.
+ The comparison's discriminating content is narrower than
+ the headline margin suggests, and both should be reported.
+ The nested-well geometries sit $\Delta\ln Z \approx 10,833$
+ above the best monotonic families (exponential and tanh,
+ $\ln Z \approx -10,830$) and $\approx 1,106$ nats above
+ a single Lorentzian well&mdash;margins the Occam factor
+ leaves intact because the evidence already integrates out
+ the parameter volume. The margin's size, however, largely
+ prices a foreknown property of the point set: a monotone
+ cannot pass through a non-monotone transect, so the
+ exponential penalty on the monotonic families encodes the
+ measured ordering rather than discovering the wells. The
+ load-bearing evidence for the well structure is the
+ conjunction the ordering does not supply&mdash;the knots
+ sit on the detected filament corridor, the diffuse
+ continuum returns ambient depth between them, and the
+ shared width is confined to object scale. Within the nested family the
+ ordering is honest: the three-well model is marginally
+ disfavoured relative to the two-well fit
+ ($\Delta\ln Z = -1.5$), so the transect requires the
+ interior knot wells but does not yet compel a resolved
+ companion depression. Anchoring the shared width to the
+ measured knot compactness&mdash;LS-DR10 half-widths of
+ $0.65''$, a PSF-limited upper bound applied as a
+ truncated-normal prior $w = 0.011 \pm 0.006$&mdash;returns
+ the largest evidence of the family ($\ln Z = +4.7$):
+ the imaging-anchored prior is preferred over both flat
+ and log-uniform widths, tying the field geometry to the
+ luminous-matter distribution it is proposed to follow.
+ The absolute Bayes factors are inflated by the small
+ adopted measurement errors; what the comparison establishes is that
+ the transect rules out monotonic transitions decisively, and the
+ nested-well depths are a parameterisation whose predictive version
+ requires the depths to follow from an independent observable.
+</p>
+
+<table>
+ <caption>Table 8. Bayesian evidence for the NGC 7603 transect profile families (dynesty nested sampling, 500 live points). $\Delta\ln Z$ is measured against the best monotonic family (exponential, $\ln Z = -10,829.5$). The imaging-anchored variant applies the measured PSF-limited knot half-widths as a truncated-normal prior on $w$.</caption>
+ <tr>
+ <th>Family</th>
+ <th>$k$</th>
+ <th>$\ln Z$</th>
+ <th>$\Delta\ln Z$ vs best monotonic</th>
+ </tr>
+ <tr><td>constant $A_{\rm int} = 1$ (null)</td><td>0</td><td>$-55,898$</td><td>$-45,068$</td></tr>
+ <tr><td>linear</td><td>1</td><td>$-22,934$</td><td>$-12,104$</td></tr>
+ <tr><td>Yukawa monotonic</td><td>2</td><td>$-48,189$</td><td>$-37,360$</td></tr>
+ <tr><td>exponential monotonic</td><td>2</td><td>$-10,830$</td><td>$0$ (reference)</td></tr>
+ <tr><td>tanh step</td><td>3</td><td>$-10,830$</td><td>$-0.1$</td></tr>
+ <tr><td>single Lorentzian well</td><td>3</td><td>$-1,102$</td><td>$+9,727$</td></tr>
+ <tr><td>two nested wells</td><td>3</td><td>$+5.0$</td><td>$+10,835$</td></tr>
+ <tr><td>three nested wells, flat $w$</td><td>4</td><td>$+1.1$</td><td>$+10,831$</td></tr>
+ <tr><td>three nested wells, log-uniform $w$</td><td>4</td><td>$+3.5$</td><td>$+10,833$</td></tr>
+ <tr><td>three nested wells, imaging prior on $w$</td><td>4</td><td>$+4.7$</td><td>$+10,834$</td></tr>
+</table>
+
+<p>
+ Confronting the fitted nested-well parameters with Paper&nbsp;0's frozen action completes the transect test. By proving that the diffuse filament continuum sits at the ambient host redshift ($z = 0.030$, $\Delta\phi \simeq 0$) and confining any hypothetical redshift gradient to isolated compact cores of projected width $w &lt; 1.2$ kpc, the transect eliminates any extended low-acceleration bridge gradient where two-branch screening could remain unscreened. Inside compact emitting cores, however, the internal acceleration enters the deep high-gradient regime ($q = g_b/g_t \gg 1$, $y_{\rm tb} \simeq q^{-2/3}$), where Paper&nbsp;0's two-branch flux law restricts non-horizon line-emitting gas to $\Delta u \le 6.37\times 10^{-5}$ ($c\Delta z_{\rm int} \le 19.1\ {\rm km\,s^{-1}}$). The required knot depths ($d_1 = 0.300$, $d_2 = 0.187$) and companion depth ($d_Q = 0.020$) exceed that action ceiling by factors of $3\times 10^2$ to $4.7\times 10^3$. Thus, while the nested-wells geometry is the unique mathematical parameterization capable of interpolating the non-monotonic four-point transect, Paper&nbsp;0's zero-parameter screening law forbids static non-horizon emitters from sourcing $\Delta u \sim 0.02$&ndash;$0.30$, favoring background emission-line galaxies superposed on the real foreground $z = 0.030$ tidal filament pending resolved integral-field gas kinematics.
 </p>
 
 <figure>
-    <img src="figures/step_41_field_transition.png" alt="NGC 7603 filament transect with nested-wells posterior-predictive profile">
-    <figcaption>
-        Figure 2. The measured NGC&nbsp;7603 transect (points)
-        with the nested-wells posterior-predictive profile:
-        median curve and 16&ndash;84% posterior band passing
-        through all four measured points, against the three
-        monotonic families (dashed), none of which can reach the
-        interior knot depths. The dash-dotted line marks the
-        fifth datum: the diffuse filament continuum itself at
-        $z = 0.030$ ($A_{\rm int} = 0.9995$), indistinguishable
-        from the host across the whole span&mdash;the direct
-        evidence that the field between the wells is flat at the
-        ambient level. The wells are compact
-        ($w &lt; 0.033$ of the transect length, 95% credibility):
-        each discordant redshift is carried
-        by its own emitter's local depression on a near-flat
-        shared baseline.
-    </figcaption>
+ <img src="figures/step_41_field_transition.png" alt="NGC 7603 filament transect with nested-wells posterior-predictive profile">
+ <figcaption>
+ Figure 2. The measured NGC&nbsp;7603 transect (points)
+ with the nested-wells posterior-predictive profile:
+ median curve and 16&ndash;84% posterior band passing
+ through all four measured points, against the three
+ monotonic families (dashed), none of which can reach the
+ interior knot depths. The dash-dotted line marks the
+ fifth datum: the diffuse filament continuum itself at
+ $z = 0.030$ ($A_{\rm int} = 0.9995$), indistinguishable
+ from the host across the whole span&mdash;the direct
+ evidence that the field between the wells is flat at the
+ ambient level. The wells are compact
+ ($w &lt; 0.033$ of the transect length, 95% credibility):
+ each discordant redshift is carried
+ by its own emitter's local depression on a near-flat
+ shared baseline.
+ </figcaption>
 </figure>
 
 <figure>
-    <img src="figures/step_31_mcmc_corner.png" alt="Corner plot of the nested-wells MCMC posterior">
-    <figcaption>
-        Figure 3. One- and two-dimensional marginalized
-        posteriors for the nested-wells parameters of
-        Section&nbsp;6.3. The knot depths are sharply bounded
-        ($d_1 = 0.300^{+0.001}_{-0.001}$,
-        $d_2 = 0.187^{+0.002}_{-0.002}$) and essentially
-        uncorrelated with the shared width. The companion depth
-        $d_{\rm companion} = 0.020^{+0.005}_{-0.010}$ is mildly
-        anti-correlated with $w$: wider wells leak Lorentzian
-        tail depth into the companion position, so a broader
-        shared width permits a shallower companion well. The
-        width posterior itself is one-sided, falling monotonically
-        beyond its peak and yielding the 95% upper limit
-        $w &lt; 0.033$ reported in Table&nbsp;7&mdash;the transect
-        constrains the wells to be compact without resolving
-        their exact profiles.
-    </figcaption>
+ <img src="figures/step_31_mcmc_corner.png" alt="Corner plot of the nested-wells MCMC posterior">
+ <figcaption>
+ Figure 3. One- and two-dimensional marginalized
+ posteriors for the nested-wells parameters of
+ Section&nbsp;6.3. The knot depths are sharply bounded
+ ($d_1 = 0.300^{+0.001}_{-0.001}$,
+ $d_2 = 0.187^{+0.002}_{-0.002}$) and essentially
+ uncorrelated with the shared width. The companion depth
+ $d_{\rm companion} = 0.020^{+0.005}_{-0.010}$ is mildly
+ anti-correlated with $w$: wider wells leak Lorentzian
+ tail depth into the companion position, so a broader
+ shared width permits a shallower companion well. The
+ width posterior itself is one-sided, falling monotonically
+ beyond its peak and yielding the 95% upper limit
+ $w &lt; 0.033$ reported in Table&nbsp;7&mdash;the transect
+ constrains the wells to be compact without resolving
+ their exact profiles.
+ </figcaption>
 </figure>
 
 <h3>6.4 Structure of the Full Sample</h3>
 
 <p>
-    Across the twelve pairs, the conditional pair ratio $A_{\rm pair}$ has mean $0.71$ and
-    standard deviation $0.22$, with no statistically significant
-    skew ($-0.24$) and a flat, unimodal distribution
-    (excess kurtosis $-1.1$)&mdash;a smooth continuum rather than a discrete quantized ladder. The Spearman correlation between
-    redshift ratio and angular separation is
-    $\rho = 0.12$ ($p = 0.71$): the twelve-pair sample shows no statistically significant decline of discordance with
-    separation. Across all twelve systems, the conditional scalar offsets $\Delta\phi_{\rm req} = -\ln A_{\rm pair} \in [0.016, 1.114]$ lie more than two to four orders of magnitude above Paper&nbsp;0's $\Delta z_{\rm int}^{\rm TEP} \le 6.37\times 10^{-5}$ non-horizon two-branch ceiling, establishing that order-unity pair ratios trace background cosmological temporal drift $A_{\rm bg}(r_Q)/A_{\rm bg}(r_G)$ rather than static screened emitter wells.
+ Across the twelve pairs, the conditional pair ratio $A_{\rm pair}$ has mean $0.71$ and
+ standard deviation $0.22$, with no statistically significant
+ skew ($-0.24$) and a flat, unimodal distribution
+ (excess kurtosis $-1.1$)&mdash;a smooth continuum rather than a discrete quantized ladder. The Spearman correlation between
+ redshift ratio and angular separation is
+ $\rho = 0.12$ ($p = 0.71$): the twelve-pair sample shows no statistically significant decline of discordance with
+ separation. Across all twelve systems, the conditional scalar offsets $\Delta\phi_{\rm req} = -\ln A_{\rm pair} \in [0.016, 1.114]$ lie more than two to four orders of magnitude above Paper&nbsp;0's $\Delta z_{\rm int}^{\rm TEP} \le 6.37\times 10^{-5}$ non-horizon two-branch ceiling, establishing that order-unity pair ratios trace background cosmological temporal drift $A_{\rm bg}(r_Q)/A_{\rm bg}(r_G)$ rather than static screened emitter wells.
 </p>

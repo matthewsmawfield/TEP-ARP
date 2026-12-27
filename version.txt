@@ -1,5 +1,4 @@
-v0.5 (Pasadena) — 15 December 2026 — Action-derived conformal redshift ceiling audit and bright-quasar surface-density calibration
+v0.6 (Pasadena) — 27 December 2026 — Cross-corpus alignment and manuscript formatting polish
 
-- Derived the quantitative intrinsic conformal-redshift ceiling permitted by universal coupling and two-branch screening, confining local proper-time shifts strictly to foreground-halo kinematics and excluding cosmological quasar redshifts
-- Added the all-sky Milliquas bright-quasar surface-density calibration to anchor chance-alignment Poisson probabilities against empirical magnitude-limited sky densities
-- Refined the operational boundary between intervening Lyman-alpha absorption tomography and localized halo proper-time gradients, and updated companion references
+- Aligned cross-paper formalism references with Paper 0 (Jakarta) and companion observational papers across the TEP series.
+- Standardized equation boxing, sequential numbering, abstract typography, and print pagination across the manuscript.
