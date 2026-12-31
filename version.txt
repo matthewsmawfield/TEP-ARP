@@ -1,4 +1,4 @@
-v0.6 (Pasadena) — 27 December 2026 — Cross-corpus alignment and manuscript formatting polish
+v0.7 (Pasadena) — 31 December 2026 — Regular-core volume ceiling and matched-precision SDSS pair audit
 
-- Aligned cross-paper formalism references with Paper 0 (Jakarta) and companion observational papers across the TEP series.
-- Standardized equation boxing, sequential numbering, abstract typography, and print pagination across the manuscript.
+- Extended the theoretical screening ceiling to Paper 28 regular temporal-well interiors, showing line-locking and exterior calibrations confine large shifts to sub-10 Schwarzschild-radius cores.
+- Added a matched-precision, morphology-controlled passive-pair audit in SDSS DR10 group satellites isolating the +2 to +6 km/s companion redshift asymmetry.

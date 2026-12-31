@@ -1100,6 +1100,28 @@ class Step37SdssCompanionAsymmetry:
                 cls_ctrl[f"f_plus_err_ratio_{lo}_{hi}"] = _stats(
                     sub, f"e_zsp sat/cen in [{lo}, {hi}]", p0)
 
+            # 8d-bis. strict GALAXY-GALAXY both-passive + matched-precision check:
+            # requires BOTH satellite and central to carry confirmed SDSS DR16
+            # spCl == 'GALAXY', passive absorption templates, and positive e_zsp.
+            both_gal_pas = msp[
+                (msp["cen_spCl"].astype(str) == "GALAXY")
+                & msp["sat_passive"]
+                & msp["cen_passive"]
+            ].copy()
+            cls_ctrl["f_plus_both_passive_confirmed_galaxy"] = _stats(
+                both_gal_pas, "both passive (confirmed GALAXY-GALAXY)", p0
+            )
+            eok_pas = both_gal_pas.dropna(subset=["e_zsp", "cen_e_zsp"]).copy()
+            eok_pas["e_zsp"] = eok_pas["e_zsp"].astype(float)
+            eok_pas["cen_e_zsp"] = eok_pas["cen_e_zsp"].astype(float)
+            eok_pas = eok_pas[(eok_pas["e_zsp"] > 0) & (eok_pas["cen_e_zsp"] > 0)]
+            eok_pas["e_ratio"] = eok_pas["e_zsp"] / eok_pas["cen_e_zsp"]
+            for lo, hi in [(0.5, 2.0), (0.75, 1.33), (0.90, 1.11)]:
+                sub_p = eok_pas[eok_pas["e_ratio"].between(lo, hi)]
+                cls_ctrl[f"f_plus_both_passive_err_ratio_{lo}_{hi}"] = _stats(
+                    sub_p, f"both passive GALAXY-GALAXY, e_zsp ratio [{lo}, {hi}]", p0
+                )
+
             # 8e. within-class amplitude scaling: if the luminosity
             # trend survives inside the passive class, the class
             # channel is closed

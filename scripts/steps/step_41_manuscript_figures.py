@@ -85,8 +85,8 @@ class Step41ManuscriptFigures:
         ids = [self.PAIR_LABELS.get(p, p) for p in cf["pair_id"]]
         axes[0].bar(ids, cf["a_int"], color="#46557c")
         axes[0].axhline(1.0, color="gray", ls="--", lw=1)
-        axes[0].set_ylabel(r"$A_{\rm int}(Q) = (1+z_G)/(1+z_Q)$")
-        axes[0].set_title("Intrinsic conformal factor")
+        axes[0].set_ylabel(r"$A_{\rm pair}(Q) = (1+z_G)/(1+z_Q)$")
+        axes[0].set_title("Conditional pair redshift ratio")
         axes[0].tick_params(axis="x", rotation=45, labelsize=10)
         for lbl in axes[0].get_xticklabels():
             lbl.set_ha("right")
@@ -163,12 +163,12 @@ class Step41ManuscriptFigures:
             a_ambient, color="#2e6e5e", ls="-.", lw=1.4, alpha=0.85,
             label=(
                 f"filament continuum ($z = 0.030$, "
-                f"$A_{{\\rm int}} = {a_ambient:.4f}$)"
+                f"$A_{{\\rm pair}} = {a_ambient:.4f}$)"
             ),
         )
         ax.set_xlabel("Normalised bridge coordinate x (0 = host, 1 = companion)")
-        ax.set_ylabel(r"$A_{\rm int}(x)$")
-        ax.set_title("NGC 7603 filament: continuous proper-time transition")
+        ax.set_ylabel(r"$A_{\rm pair}(x)$")
+        ax.set_title("NGC 7603 filament: conditional pair-ratio transect")
         ax.legend(fontsize=10, loc="lower left")
         fig.tight_layout()
         out = self.figures / "step_41_field_transition.png"
@@ -262,3 +262,7 @@ class Step41ManuscriptFigures:
             json.dump(json_safe(summary), f, indent=2)
         print_status(f"Saved JSON: {json_path}", "SUCCESS")
         print_status("Manuscript figures complete.", "SUCCESS")
+
+
+if __name__ == "__main__":
+    Step41ManuscriptFigures().run()

@@ -67,5 +67,54 @@
       "sdss_desi_projected_quasar_controls": "18/18 normal cosmological Ly-alpha forests (0 proximity candidates)",
       "verdict": "EXCLUDED_BY_PAPER0_CEILING_AND_LYA_TOMOGRAPHY"
     }
+  },
+  "paper28_flat_basin_and_knot_closure": {
+    "paper0_point_source_scalar_cap_1e8Msun_u": 1.364450967134453e-07,
+    "ngc7319_qso_flat_basin_test": {
+      "delta_u": 1.1136574644769868,
+      "reciprocal_linear_factor_exp_du": 3.0454767726161367,
+      "reciprocal_volume_factor_C_V": 28.246580144453073,
+      "core_proper_radius_1e8Msun_AU": 6.012335902677505,
+      "milliquas_Bmag": 22.2,
+      "host_distance_h70_Mpc": 96.36186149999999,
+      "ionizing_Q_H0_at_host_s_inv": 8.75518845766354e+51,
+      "min_proper_radius_OIII1663_AU": 339.68064319319916,
+      "min_proper_radius_over_1e8Msun_core": 56.49728303468995,
+      "min_proper_volume_over_1e8Msun_core": 180336.10655367907
+    },
+    "mrk205_flat_basin_test": {
+      "delta_u": 0.06373694981579786,
+      "reciprocal_volume_factor_C_V": 1.2107147036967485,
+      "min_proper_radius_OIII5007_pc": 0.49786358562976446,
+      "min_proper_radius_over_1e8Msun_core": 48805.295381043834,
+      "min_proper_volume_over_1e8Msun_core": 116252108002058.81
+    },
+    "ngc7603_narrow_line_knots": [
+      {
+        "knot": "[LG2002] 3",
+        "z_knot": 0.391,
+        "delta_u": 0.3009496654555987,
+        "reciprocal_volume_factor_C_V": 2.4666205029997768,
+        "L_Halpha_at_host_erg_s": 4.4612464682939285e+38,
+        "min_proper_radius_pc_at_SII_ncrit": 1.65409767817068,
+        "min_coord_radius_pc_at_SII_ncrit": 1.224222544699292,
+        "wall_over_1e8Msun_engine_at_atomic_floor": 1930.7855547286638,
+        "sigma1_effective_dyn_lens_mass_atomic_floor_Msun": 7698771361539.301,
+        "sigma1_effective_dyn_lens_mass_hst_0p2arcsec_Msun": 691139609753433.1
+      },
+      {
+        "knot": "[LG2002] 2",
+        "z_knot": 0.243,
+        "delta_u": 0.1884545650428669,
+        "reciprocal_volume_factor_C_V": 1.7600878016882537,
+        "L_Halpha_at_host_erg_s": 5.937354282245321e+38,
+        "min_proper_radius_pc_at_SII_ncrit": 1.8194497585256393,
+        "min_coord_radius_pc_at_SII_ncrit": 1.5069376720853949,
+        "wall_over_1e8Msun_engine_at_atomic_floor": 931.9541623210389,
+        "sigma1_effective_dyn_lens_mass_atomic_floor_Msun": 5934295062212.274,
+        "sigma1_effective_dyn_lens_mass_hst_0p2arcsec_Msun": 432791358457903.06
+      }
+    ],
+    "verdict": "EXCLUDED_EVEN_ON_FLAT_PAPER28_BASIN_FLOOR_AND_ACROSS_NARROW_LINE_KNOTS"
   }
 }

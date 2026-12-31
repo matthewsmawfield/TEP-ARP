@@ -5,8 +5,8 @@
 ![TEP-ARP: Localized Proper-Time Gradients and the Spatial Proximity of Discordant Pairs](site/public/image.png)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.6 (Pasadena)  
-**First published:** 24 September 2026 · **Last updated:** 27 December 2026
+**Version:** v0.7 (Pasadena)  
+**First published:** 24 September 2026 · **Last updated:** 31 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.22938153](https://doi.org/10.5281/zenodo.22938153)  
 **Website:** [https://mlsmawfield.com/tep/arp/](https://mlsmawfield.com/tep/arp/)  
@@ -154,7 +154,7 @@ Edit `site/components/*.html` files only. The markdown and `site/dist/` files ar
   year         = {2026},
   doi          = {10.5281/zenodo.22938153},
   url          = {https://doi.org/10.5281/zenodo.22938153},
-  note         = {Preprint, Version 0.6 (Pasadena)}
+  note         = {Preprint, Version 0.7 (Pasadena)}
 }
 ```
 

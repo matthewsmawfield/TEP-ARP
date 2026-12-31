@@ -68,6 +68,7 @@ EXPECTED_OUTPUTS = [
     "step_47_redshift_correction_audit.json",
     "step_48_falsification_adjudication.json",
     "step_49_emission_localization.json",
+    "step_50_theoretical_ceiling_audit.json",
 ]
 
 SIGMA_SDSS = 51.6   # SDSS DR16Q published density (deg^-2)
@@ -546,3 +547,37 @@ def test_lya_forest_audit_consistency():
     za = [s["z_abs"] for s in meas["systems"] if s["lyman_confirmed"]]
     lo, hi = meas["z_abs_covered"]
     assert min(za) >= lo - 0.02 and max(za) <= hi + 0.02
+
+
+def test_theoretical_ceiling_and_paper28_flat_basin_closure():
+    """Step 50 verifies both the Paper-0 two-branch BLR/NLR ceiling and the
+    Paper-28 flat-basin proper-volume and narrow-line knot lensing exclusions."""
+    s50 = json.loads(
+        (RESULTS / "step_50_theoretical_ceiling_audit.json").read_text()
+    )
+    assert s50["status"] == "PASS"
+    blr = s50["action_ceiling_regimes"]["quasar_BLR_CIV_kinematic_bound"]
+    nlr = s50["action_ceiling_regimes"]["quasar_NLR_OIII_kinematic_bound"]
+    assert blr["total_host_plus_BLR_delta_z_ceiling"] < 1.0e-4
+    assert nlr["total_host_plus_NLR_delta_z_ceiling"] < 1.0e-5
+
+    fb = s50["paper28_flat_basin_and_knot_closure"]
+    assert fb["paper0_point_source_scalar_cap_1e8Msun_u"] < 2.0e-7
+    q7319 = fb["ngc7319_qso_flat_basin_test"]
+    assert np.isclose(
+        q7319["reciprocal_volume_factor_C_V"],
+        np.exp(3.0 * q7319["delta_u"]),
+        rtol=1e-9,
+    )
+    assert q7319["min_proper_radius_over_1e8Msun_core"] > 50.0
+    assert q7319["min_proper_volume_over_1e8Msun_core"] > 1.0e5
+
+    m205 = fb["mrk205_flat_basin_test"]
+    assert m205["min_proper_volume_over_1e8Msun_core"] > 1.0e13
+
+    knots = fb["ngc7603_narrow_line_knots"]
+    assert len(knots) == 2
+    for k in knots:
+        assert k["min_coord_radius_pc_at_SII_ncrit"] > 1.0
+        assert k["wall_over_1e8Msun_engine_at_atomic_floor"] > 500.0
+        assert k["sigma1_effective_dyn_lens_mass_atomic_floor_Msun"] > 1.0e12

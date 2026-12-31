@@ -36,6 +36,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -52,12 +53,19 @@ from core.scalar_field import screening_y_two_branch
 
 C_KMS = C_LIGHT * 1.0e-3
 C_SI = C_LIGHT
+C_CGS = C_LIGHT * 1.0e2
 G_SI = G_NEWTON
 MSUN_KG = M_SUN
 PC_M = 3.0856775814913673e16
+PC_CM = PC_M * 1.0e2
 KPC_M = 1.0e3 * PC_M
+MPC_CM = 1.0e6 * PC_CM
+AU_M = 1.495978707e11
+RYDBERG_ERG = 2.1798723611035e-11
+CASE_B_HA_EMISSIVITY_CGS = 3.56e-25  # erg cm^3 s^-1 at T_e = 1e4 K
 G_T = G_T_TRANSITION
 K_TB = K_TWO_BRANCH
+STEP58_POINT_SOURCE_CAP_DIMLESS = 2.886276006658859  # Paper 0 step_58 compactness certificate
 
 
 def solve_y_tb(q_val: float) -> float:
@@ -138,6 +146,135 @@ def main() -> None:
     # narrow/broad lines with FWHM <= 3,155 km/s forbid r < 100 R_S!
     r_over_rs_blr = r_blr_m / r_s_m
 
+    # 4. Paper-0 point-source scalar-depth cap (step_58 compactness certificate)
+    #    and Paper-28 flat-bottomed regular-core proper-volume / forbidden-line closure
+    u0_1e8 = 2.0 * abs(BETA_A) * math.sqrt(G_SI * m_bh_kg * G_T) / (C_SI ** 2)
+    u_point_cap_1e8 = STEP58_POINT_SOURCE_CAP_DIMLESS * u0_1e8
+
+    icf = pd.read_csv(PROJECT_ROOT / "data/processed/intrinsic_conformal_factors.csv").set_index("pair_id")
+    phot = pd.read_csv(PROJECT_ROOT / "data/processed/companion_photometry.csv")
+    dists = pd.read_csv(PROJECT_ROOT / "data/processed/redshift_independent_distances.csv")
+    knots_df = pd.read_csv(PROJECT_ROOT / "data/processed/filament_knot_positions.csv")
+
+    # 4a. NGC 7319 QSO (z_Q = 2.114, Milliquas Bmag = 22.2) flat-basin volume & photoionization bound
+    du_7319 = float(icf.loc["NGC7319-QSO", "delta_phi"])
+    z_q_7319 = float(icf.loc["NGC7319-QSO", "z_comp"])
+    bmag_7319 = float(
+        phot.loc[phot["pair_id"] == "NGC7319-QSO", "Bmag"].dropna().iloc[0]
+    )
+    d_host_7319_mpc = float(
+        dists.loc[
+            (dists["pair_id"] == "NGC7319-QSO") & (dists["role"] == "host"),
+            "z_distance_mpc_h70",
+        ].iloc[0]
+    )
+    cv_7319 = math.exp(3.0 * du_7319)
+    r_tilde_core_1e8_m = math.exp(du_7319) * r_s_m
+    r_tilde_core_1e8_cm = r_tilde_core_1e8_m * 1.0e2
+    # Vega-to-AB B-band offset ~ -0.09 mag; observed B ~ 4400 A samples rest 1413 A UV continuum
+    b_ab_7319 = bmag_7319 - 0.09
+    f_nu_b_cgs = 10.0 ** (-0.4 * (b_ab_7319 + 48.60))
+    d_l_local_7319_cm = d_host_7319_mpc * (1.0 + z_q_7319) * MPC_CM
+    nu_lnu_1413_erg_s = (
+        4.0 * math.pi * (d_l_local_7319_cm ** 2) * (C_CGS / 4400.0e-8) * f_nu_b_cgs
+    )
+    q_h0_7319 = nu_lnu_1413_erg_s / (2.0 * RYDBERG_ERG)
+    n_crit_oiii_1663 = 3.0e10  # cm^-3 (semi-forbidden O III] 1663 collisional quenching ceiling)
+    u_ion_max_oiii = 0.03      # O2+ survival ceiling before over-ionization
+    r_tilde_min_oiii1663_cm = math.sqrt(
+        q_h0_7319 / (4.0 * math.pi * C_CGS * n_crit_oiii_1663 * u_ion_max_oiii)
+    )
+    radius_shortfall_1e8 = r_tilde_min_oiii1663_cm / r_tilde_core_1e8_cm
+    volume_shortfall_1e8 = radius_shortfall_1e8 ** 3
+
+    # 4b. Mrk 205 (z_Q = 0.0708, Milliquas Bmag = 15.65, forbidden [O III] 5007 n_crit = 7.0e5 cm^-3)
+    du_205 = float(icf.loc["NGC4319-Mrk205", "delta_phi"])
+    z_q_205 = float(icf.loc["NGC4319-Mrk205", "z_comp"])
+    z_g_205 = float(icf.loc["NGC4319-Mrk205", "z_gal"])
+    bmag_205 = float(
+        phot.loc[phot["pair_id"] == "NGC4319-Mrk205", "Bmag"].dropna().iloc[0]
+    )
+    d_host_205_mpc = (C_KMS * z_g_205) / 70.0
+    d_l_local_205_cm = d_host_205_mpc * (1.0 + z_q_205) * MPC_CM
+    f_nu_b_205 = 10.0 ** (-0.4 * ((bmag_205 - 0.09) + 48.60))
+    nu_lnu_b_205 = 4.0 * math.pi * (d_l_local_205_cm ** 2) * (C_CGS / 4400.0e-8) * f_nu_b_205
+    q_h0_205 = nu_lnu_b_205 / (2.0 * RYDBERG_ERG)
+    n_crit_oiii_5007 = 7.0e5
+    r_tilde_min_205_cm = math.sqrt(
+        q_h0_205 / (4.0 * math.pi * C_CGS * n_crit_oiii_5007 * u_ion_max_oiii)
+    )
+    r_tilde_core_205_cm = math.exp(du_205) * (r_s_m * 1.0e2)
+
+    # 4c. NGC 7603 narrow-line H II filament knots ([LG2002] 2 at z=0.243, [LG2002] 3 at z=0.391)
+    #     Published H-alpha fluxes from Lopez-Corredoira & Gutierrez (2002, A&A 390, L15):
+    #     2.5e-16 and 1.5e-16 erg cm^-2 s^-1; CF4 host distance from step_05.
+    d_host_7603_mpc = float(
+        dists.loc[
+            (dists["pair_id"] == "NGC7603-NGC7603B") & (dists["role"] == "host"),
+            "distance_mpc",
+        ].iloc[0]
+    )
+    z_g_7603 = float(icf.loc["NGC7603-NGC7603B", "z_gal"])
+    published_ha_flux_cgs = {"[LG2002] 2": 2.5e-16, "[LG2002] 3": 1.5e-16}
+    n_crit_sii = 1.5e3  # cm^-3 ([S II] 6716,6731 collisional quenching threshold)
+    knot_closures = []
+    for _, krow in knots_df[knots_df["pair_id"] == "NGC7603-NGC7603B"].iterrows():
+        kname = str(krow["resolved_name"])
+        zk = float(krow["z"])
+        du_k = math.log((1.0 + zk) / (1.0 + z_g_7603))
+        cv_k = math.exp(3.0 * du_k)
+        f_ha = published_ha_flux_cgs[kname]
+        d_l_k_cm = d_host_7603_mpc * (1.0 + zk) * MPC_CM
+        l_ha_erg_s = 4.0 * math.pi * (d_l_k_cm ** 2) * f_ha
+        v_min_cm3 = l_ha_erg_s / (CASE_B_HA_EMISSIVITY_CGS * (n_crit_sii ** 2))
+        r_tilde_min_pc = ((3.0 * v_min_cm3) / (4.0 * math.pi)) ** (1.0 / 3.0) / PC_CM
+        r_coord_min_pc = r_tilde_min_pc / math.exp(du_k)
+        r_coord_min_m = r_coord_min_pc * PC_M
+        # Under canonical sigma=1 Causal Area Reciprocity, Phi_dyn = Phi_lens ~ c^2 * du_k:
+        m_eff_atomic_floor_msun = (C_SI ** 2) * du_k * r_coord_min_m / (G_SI * MSUN_KG)
+        # Canonical wall-to-engine ratio against a 10^8 Msun reference engine at the atomic floor:
+        wall_over_1e8_atomic_floor = (du_k ** 2) * (r_coord_min_m / r_s_m) / 6.0
+        # HST WFPC2 marginally resolved half-light radius (~0.2 arcsec at 113.3 Mpc -> ~110 pc):
+        r_hst_coord_m = math.radians(0.20 / 3600.0) * (d_host_7603_mpc * 1.0e6 * PC_M)
+        m_eff_hst_msun = (C_SI ** 2) * du_k * r_hst_coord_m / (G_SI * MSUN_KG)
+        knot_closures.append({
+            "knot": kname,
+            "z_knot": zk,
+            "delta_u": du_k,
+            "reciprocal_volume_factor_C_V": cv_k,
+            "L_Halpha_at_host_erg_s": l_ha_erg_s,
+            "min_proper_radius_pc_at_SII_ncrit": r_tilde_min_pc,
+            "min_coord_radius_pc_at_SII_ncrit": r_coord_min_pc,
+            "wall_over_1e8Msun_engine_at_atomic_floor": wall_over_1e8_atomic_floor,
+            "sigma1_effective_dyn_lens_mass_atomic_floor_Msun": m_eff_atomic_floor_msun,
+            "sigma1_effective_dyn_lens_mass_hst_0p2arcsec_Msun": m_eff_hst_msun,
+        })
+
+    paper28_flat_basin_closure = {
+        "paper0_point_source_scalar_cap_1e8Msun_u": u_point_cap_1e8,
+        "ngc7319_qso_flat_basin_test": {
+            "delta_u": du_7319,
+            "reciprocal_linear_factor_exp_du": math.exp(du_7319),
+            "reciprocal_volume_factor_C_V": cv_7319,
+            "core_proper_radius_1e8Msun_AU": r_tilde_core_1e8_m / AU_M,
+            "milliquas_Bmag": bmag_7319,
+            "host_distance_h70_Mpc": d_host_7319_mpc,
+            "ionizing_Q_H0_at_host_s_inv": q_h0_7319,
+            "min_proper_radius_OIII1663_AU": (r_tilde_min_oiii1663_cm * 1.0e-2) / AU_M,
+            "min_proper_radius_over_1e8Msun_core": radius_shortfall_1e8,
+            "min_proper_volume_over_1e8Msun_core": volume_shortfall_1e8,
+        },
+        "mrk205_flat_basin_test": {
+            "delta_u": du_205,
+            "reciprocal_volume_factor_C_V": math.exp(3.0 * du_205),
+            "min_proper_radius_OIII5007_pc": r_tilde_min_205_cm / PC_CM,
+            "min_proper_radius_over_1e8Msun_core": r_tilde_min_205_cm / r_tilde_core_205_cm,
+            "min_proper_volume_over_1e8Msun_core": (r_tilde_min_205_cm / r_tilde_core_205_cm) ** 3,
+        },
+        "ngc7603_narrow_line_knots": knot_closures,
+        "verdict": "EXCLUDED_EVEN_ON_FLAT_PAPER28_BASIN_FLOOR_AND_ACROSS_NARROW_LINE_KNOTS",
+    }
+
     payload = {
         "step": "step_50_theoretical_ceiling_audit",
         "status": "PASS",
@@ -185,6 +322,7 @@ def main() -> None:
                 "verdict": "EXCLUDED_BY_PAPER0_CEILING_AND_LYA_TOMOGRAPHY",
             },
         },
+        "paper28_flat_basin_and_knot_closure": paper28_flat_basin_closure,
     }
 
     out_path = PROJECT_ROOT / "results/outputs/step_50_theoretical_ceiling_audit.json"

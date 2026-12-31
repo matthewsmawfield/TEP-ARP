@@ -1,12 +1,12 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "codename": "Pasadena",
   "first_published": "2026-09-24",
-  "last_updated": "2026-12-27",
-  "date": "2026-12-27",
+  "last_updated": "2026-12-31",
+  "date": "2026-12-31",
   "doi": "10.5281/zenodo.22938153",
   "status": "Preprint (Draft)",
-  "description": "Paper 37: TEP-ARP — Localized Proper-Time Gradients and the Spatial Proximity of Discordant Pairs. Application of the Temporal Equivalence Principle to Halton Arp's discordant quasar-galaxy pairs. The intrinsic conformal factor A_int = (1+z_G)/(1+z_Q) isolates a distance-independent proper-time gradient; luminous bridges, foreground absorption systems, and Poisson chance-alignment statistics demonstrate spatial proximity.",
-  "previous_version": "0.5",
+  "description": "Paper 37: TEP-ARP — Localized Proper-Time Gradients and the Spatial Proximity of Discordant Pairs. Tests whether localized proper-time depth under the locked Paper 0 two-branch action can account for discordant quasar-galaxy pairs via the conditional proximity factor A_pair(Q), closing the horizonless regular-core proper-volume bound, resolving NGC 7603 filament knots via forbidden [S II] and sigma = 1 lensing mass, and establishing matched-precision SDSS DR10 radial-satellite asymmetry controls.",
+  "previous_version": "0.6",
   "paper": "37"
 }

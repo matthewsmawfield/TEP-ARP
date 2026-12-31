@@ -36,8 +36,8 @@
  Simbad (the [LG2002] emission-line objects), so their transect
  coordinates are measured&mdash;projected onto the resolved
  host&ndash;companion axis at $x = 0.55$ and $x = 0.91$&mdash;rather
- than assumed. Converting each redshift to an intrinsic
- conformal factor relative to the host produces the transect of
+ than assumed. Converting each redshift to a conditional pair
+ redshift ratio relative to the host produces the transect of
  Table&nbsp;6.
 </p>
 
@@ -47,8 +47,8 @@
  <th>$x$</th>
  <th>Object</th>
  <th>$z$</th>
- <th>$A_{\rm int}(x) = (1+z_G)/(1+z)$</th>
- <th>$\Delta\phi = -\ln A_{\rm int}$</th>
+ <th>$A_{\rm pair}(x) = (1+z_G)/(1+z)$</th>
+ <th>$\Delta\phi_{\rm req} = -\ln A_{\rm pair}$</th>
  </tr>
  <tr><td>0</td><td>NGC 7603 nucleus</td><td>0.0295</td><td>1.000</td><td>0.000</td></tr>
  <tr><td>$0\!-\!1$</td><td>filament continuum (absorption)</td><td>0.030</td><td>0.9995</td><td>0.000</td></tr>
@@ -91,8 +91,8 @@
  The first result is a null of an informative kind. The three
  monotonic profile families of Section&nbsp;2.3&mdash;exponential,
  tanh, and Yukawa&mdash;each impose a single transition
- climbing from $A_{\rm int} = 1$ at the host to
- $A_{\rm int}(Q)$ at the companion. Fitted to the transect by
+ climbing from $A_{\rm pair} = 1$ at the host to
+ $A_{\rm pair}(Q)$ at the companion. Fitted to the transect by
  least squares on the interior shape parameter, none can pass
  through the measured points: the knots demand field values
  <em>deeper</em> than the endpoint, and every monotonic family
@@ -112,7 +112,7 @@
 </p>
 
 <div class="equation">
- \begin{equation}A_{\rm int}(x) = e^{-\phi(x)} , \qquad
+ \begin{equation}A_{\rm pair}(x) = e^{-\phi(x)} , \qquad
  \phi(x) = \sum_i \frac{d_i}{1 + \left(\frac{x - x_i}{w}\right)^2} ,\end{equation}
 </div>
 
@@ -140,7 +140,7 @@
  four orders of magnitude. MCMC sampling (32 walkers,
  8,000 steps, 2,000 burn-in, flat priors on
  $d_i \in [0, 2]$ and $w \in [0.002, 1]$, Gaussian likelihood in
- the measured $A_{\rm int}$ values) yields the well-depth
+ the measured $A_{\rm pair}$ values) yields the well-depth
  posteriors of Table&nbsp;7. Because the transect contains no
  inter-knot points, the data constrain the shared width only
  from above&mdash;through the requirement that adjacent wells
@@ -190,7 +190,7 @@
  First, the well depths are individually interpretable: each
  $d_i$ is the scalar-field offset of that object's local well
  relative to the shared pair field, and the knot depths restate
- the per-object offsets tabulated from the same measured redshifts, $\Delta\phi = -\ln A_{\rm int}$
+ the per-object offsets tabulated from the same measured redshifts, $\Delta\phi_{\rm req} = -\ln A_{\rm pair}$
  ($0.301$ and $0.188$ respectively)&mdash;a saturated fit returns the
  data it is given, so the equality is a consistency identity rather than
  an independent recovery&mdash;and are insensitive to $w$ throughout the allowed
@@ -230,7 +230,7 @@
  carries the complexity penalty automatically: Bayesian
  model comparison by nested sampling (dynesty, 500 live
  points, run to $\Delta\ln Z &lt; 0.05$) under the same
- Gaussian likelihood in the measured $A_{\rm int}$ values.
+ Gaussian likelihood in the measured $A_{\rm pair}$ values.
  Table&nbsp;8 lists the marginal likelihoods of the
  candidate families on the four-point transect.
  The comparison's discriminating content is narrower than
@@ -277,7 +277,7 @@
  <th>$\ln Z$</th>
  <th>$\Delta\ln Z$ vs best monotonic</th>
  </tr>
- <tr><td>constant $A_{\rm int} = 1$ (null)</td><td>0</td><td>$-55,898$</td><td>$-45,068$</td></tr>
+ <tr><td>constant $A_{\rm pair} = 1$ (null)</td><td>0</td><td>$-55,898$</td><td>$-45,068$</td></tr>
  <tr><td>linear</td><td>1</td><td>$-22,934$</td><td>$-12,104$</td></tr>
  <tr><td>Yukawa monotonic</td><td>2</td><td>$-48,189$</td><td>$-37,360$</td></tr>
  <tr><td>exponential monotonic</td><td>2</td><td>$-10,830$</td><td>$0$ (reference)</td></tr>
@@ -303,7 +303,7 @@
  monotonic families (dashed), none of which can reach the
  interior knot depths. The dash-dotted line marks the
  fifth datum: the diffuse filament continuum itself at
- $z = 0.030$ ($A_{\rm int} = 0.9995$), indistinguishable
+ $z = 0.030$ ($A_{\rm pair} = 0.9995$), indistinguishable
  from the host across the whole span&mdash;the direct
  evidence that the field between the wells is flat at the
  ambient level. The wells are compact
